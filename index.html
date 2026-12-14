@@ -3,11 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nuclear Renaissance — Powering New York City's Clean Energy Future</title>
+  <title>Nuclear Renaissance NY — Clean Power for New York City</title>
+
+  <!-- White-on-Blue Nuclear Trefoil Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230071E3'/%3E%3Cpath d='M32 32 L19.5 10.4 A25 25 0 0 1 44.5 10.4 Z' fill='%23FFFFFF'/%3E%3Cpath d='M32 32 L19.5 10.4 A25 25 0 0 1 44.5 10.4 Z' fill='%23FFFFFF' transform='rotate(120 32 32)'/%3E%3Cpath d='M32 32 L19.5 10.4 A25 25 0 0 1 44.5 10.4 Z' fill='%23FFFFFF' transform='rotate(240 32 32)'/%3E%3Ccircle cx='32' cy='32' r='9.2' fill='%230071E3'/%3E%3Ccircle cx='32' cy='32' r='5.2' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <!-- Typography: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
     /* ==========================================================================
        DESIGN TOKENS — Apple Studio Editorial System
@@ -15,9 +23,9 @@
     :root {
       --bg-white: #FFFFFF;
       --bg-gray: #F5F5F7;
-      --bg-obsidian: #0A0C10;
+      --bg-obsidian: #111215;
       --ink-primary: #1D1D1F;
-      --ink-secondary: #515154;
+      --ink-secondary: #6E6E73;
       --accent-blue: #0071E3;
       --accent-blue-hover: #0077ED;
       --accent-amber: #C25E00;
@@ -25,7 +33,7 @@
       --border-hairline: #E5E5EA;
       --radius-card: 24px;
       --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
@@ -63,7 +71,7 @@
       outline-offset: 3px;
     }
 
-    /* Smooth button micro-interactions */
+    /* Smooth Pill Button Micro-Interactions */
     .btn-pill {
       transition: transform 0.22s var(--ease-apple), background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
@@ -81,7 +89,7 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-hairline);
@@ -96,25 +104,15 @@
       max-height: 580px;
       border-radius: 24px;
       overflow: hidden;
-      background: linear-gradient(180deg, #CFE3F5 0%, #DFECF7 54%, #EAF2F8 100%);
-      box-shadow: 0 24px 60px -18px rgba(29, 29, 31, 0.14), 0 0 0 1px rgba(29, 29, 31, 0.06);
+      background: linear-gradient(180deg, #0D1630 0%, #1C2B54 38%, #3B5482 70%, #C79A7E 100%);
+      box-shadow: 0 24px 60px -18px rgba(29, 29, 31, 0.24), 0 0 0 1px rgba(29, 29, 31, 0.08);
     }
 
     @media (max-width: 640px) {
       .plant-frame {
         aspect-ratio: 4 / 3;
-        border-radius: 22px;
+        border-radius: 20px;
       }
-    }
-
-    .plant-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 1;
-      pointer-events: none;
     }
 
     .plant-svg {
@@ -123,57 +121,125 @@
       width: 100%;
       height: 100%;
       display: block;
-      z-index: 2;
-      pointer-events: none;
     }
 
-    /* Apple-Style Horizontal Lineup */
-    .lineup-track {
+    /* Continuous CSS-Animated Water Vapor Plumes */
+    @keyframes steamRisePrimary {
+      0% {
+        transform: translate(0px, 0px) scale(0.55);
+        opacity: 0;
+      }
+      14% {
+        opacity: 0.62;
+      }
+      55% {
+        opacity: 0.44;
+      }
+      100% {
+        transform: translate(115px, -210px) scale(2.25);
+        opacity: 0;
+      }
+    }
+
+    @keyframes steamRiseSecondary {
+      0% {
+        transform: translate(0px, 0px) scale(0.5);
+        opacity: 0;
+      }
+      16% {
+        opacity: 0.56;
+      }
+      55% {
+        opacity: 0.38;
+      }
+      100% {
+        transform: translate(92px, -175px) scale(2.05);
+        opacity: 0;
+      }
+    }
+
+    .steam-puff-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: steamRisePrimary 6.8s ease-out infinite;
+    }
+
+    .steam-puff-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: steamRiseSecondary 6.2s ease-out infinite;
+    }
+
+    /* ==========================================================================
+       HORIZONTAL APPLE-STYLE CARD LINEUP CAROUSEL
+       ========================================================================== */
+    .carousel-track {
       display: flex;
-      gap: 24px;
+      flex-direction: row;
+      flex-wrap: nowrap;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      scroll-padding-left: 24px;
-      padding: 8px 0 20px;
+      scroll-behavior: smooth;
+      gap: 24px;
+      padding: 8px 4px 20px 4px;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
-    .lineup-track::-webkit-scrollbar {
+    .carousel-track::-webkit-scrollbar {
       display: none;
     }
 
-    .lineup-card {
-      flex: 0 0 316px;
+    .carousel-card {
+      flex: 0 0 380px;
+      min-height: 460px;
       scroll-snap-align: start;
-      background: var(--bg-white);
       border-radius: var(--radius-card);
-      padding: 20px 20px 28px;
-      border: 1px solid rgba(29, 29, 31, 0.07);
-      box-shadow: 0 4px 20px rgba(29, 29, 31, 0.035);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transition: transform 0.24s var(--ease-apple), box-shadow 0.24s var(--ease-apple);
-    }
-    @media (min-width: 768px) {
-      .lineup-card {
-        flex: 0 0 360px;
-      }
-    }
-    .lineup-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(29, 29, 31, 0.075);
+      transition: transform 0.28s var(--ease-apple), box-shadow 0.28s var(--ease-apple);
     }
 
-    .lineup-visual {
-      width: 100%;
-      height: 220px;
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
+    .carousel-card:hover {
+      transform: translateY(-4px);
+    }
+
+    @media (max-width: 1024px) {
+      .carousel-card {
+        flex: 0 0 320px;
+        min-height: 440px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .carousel-card {
+        flex: 0 0 84vw;
+        min-height: 420px;
+      }
+    }
+
+    /* Circular Apple-Style Carousel Nav Buttons */
+    .carousel-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      background: #E8E8ED;
+      color: #1D1D1F;
+      border: 1px solid rgba(29, 29, 31, 0.08);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s var(--ease-apple), opacity 0.2s ease;
+    }
+    .carousel-nav-btn:hover:not(:disabled) {
+      background: #DCDCE2;
+      transform: scale(1.05);
+    }
+    .carousel-nav-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+    .carousel-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
 
     /* Modals */
@@ -196,7 +262,7 @@
       opacity: 1;
     }
 
-    /* Animated Comparison Bar in Modal 2 */
+    /* Animated Comparison Bar in Modal 1 */
     .chart-bar-fill {
       width: 0%;
       transition: width 0.85s var(--ease-apple);
@@ -217,11 +283,17 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
+      html,
+      .carousel-track {
         scroll-behavior: auto;
       }
+      .steam-puff-1,
+      .steam-puff-2 {
+        animation: none !important;
+        opacity: 0.4 !important;
+      }
       .btn-pill,
-      .lineup-card,
+      .carousel-card,
       .modal-panel,
       .accordion-chevron,
       .chart-bar-fill {
@@ -238,21 +310,26 @@
   </a>
 
   <!-- ========================================================================
-       STICKY FROSTED-GLASS NAVIGATION HEADER
+       1. STICKY FROSTED-GLASS NAVIGATION BAR
        ======================================================================== -->
   <header class="site-header">
     <div class="container-edge h-14 flex items-center justify-between">
       <a href="#hero" class="flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#1D1D1F]">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M7.5 6C8.8 11.5 8.8 15.5 6 20H18C15.2 15.5 15.2 11.5 16.5 6H7.5Z" stroke="#1D1D1F" stroke-width="1.8" stroke-linejoin="round"></path>
-          <path d="M9.5 3.8C10.5 2.4 13.5 2.4 14.5 3.8" stroke="#0071E3" stroke-width="1.8" stroke-linecap="round"></path>
+        <!-- White-on-Blue Nuclear Trefoil Emblem -->
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="31" fill="#0071E3" />
+          <path d="M32 32 L19.5 10.4 A25 25 0 0 1 44.5 10.4 Z" fill="#FFFFFF" />
+          <path d="M32 32 L19.5 10.4 A25 25 0 0 1 44.5 10.4 Z" fill="#FFFFFF" transform="rotate(120 32 32)" />
+          <path d="M32 32 L19.5 10.4 A25 25 0 0 1 44.5 10.4 Z" fill="#FFFFFF" transform="rotate(240 32 32)" />
+          <circle cx="32" cy="32" r="9.2" fill="#0071E3" />
+          <circle cx="32" cy="32" r="5.2" fill="#FFFFFF" />
         </svg>
-        <span>Nuclear Renaissance</span>
+        <span>Nuclear Renaissance NY</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-[#515154]" aria-label="Primary Navigation">
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-[#6E6E73]" aria-label="Primary Navigation">
         <a href="#case" class="hover:text-[#1D1D1F] transition-colors">The Case</a>
-        <a href="#myths" class="hover:text-[#1D1D1F] transition-colors">Myths</a>
+        <a href="#myths" class="hover:text-[#1D1D1F] transition-colors">Myths vs. Facts</a>
         <a href="#action" class="hover:text-[#1D1D1F] transition-colors">Take Action</a>
         <a href="#references" class="hover:text-[#1D1D1F] transition-colors">References</a>
       </nav>
@@ -265,24 +342,24 @@
 
   <main id="main-content">
     <!-- ======================================================================
-         SECTION 1: HERO WITH ANIMATED NUCLEAR POWER PLANT
+         2. HERO SECTION & REALISTIC TWILIGHT NUCLEAR PLANT + GLOWING NYC SKYLINE
          ====================================================================== -->
     <section id="hero" class="bg-white pt-24 sm:pt-28 pb-16 sm:pb-20">
       <div class="container-edge">
         <!-- Editorial Header Block -->
         <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
           <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#F5F5F7] border border-[#E5E5EA] mb-5">
-            <span class="font-mono-tech text-[11px] font-medium uppercase tracking-[0.1em] text-[#515154]">
-              ENSCI 100 &middot; NEW YORK CITY PUBLIC SERVICE ANNOUNCEMENT
+            <span class="font-mono-tech text-[11px] font-medium uppercase tracking-[0.1em] text-[#6E6E73]">
+              NEW YORK CLEAN ENERGY PSA
             </span>
           </div>
 
-          <h1 class="display-tight text-4xl sm:text-6xl lg:text-[72px] font-extrabold text-[#1D1D1F] leading-[1.04] mb-5">
-            Nuclear Renaissance.
+          <h1 class="display-tight text-4xl sm:text-6xl lg:text-[68px] font-extrabold text-[#1D1D1F] leading-[1.05] mb-5">
+            Clean 24/7 power for New York City.
           </h1>
 
-          <p class="text-lg sm:text-xl text-[#515154] font-normal leading-relaxed max-w-2xl mx-auto mb-8">
-            Upstate runs on clean nuclear power while New York City breathes fossil fuels. It&rsquo;s time for New Yorkers to speak up.
+          <p class="text-lg sm:text-xl text-[#6E6E73] font-normal leading-relaxed max-w-2xl mx-auto mb-8">
+            Upstate New York runs 87% zero-emission. Downstate and NYC run just 4%. Modern Upstate nuclear plus transmission closes the gap.
           </p>
 
           <div class="flex flex-wrap items-center justify-center gap-5">
@@ -290,394 +367,589 @@
               Explore the case
             </a>
             <a href="#action" class="inline-flex items-center gap-1 text-sm sm:text-base font-semibold text-[#0071E3] hover:underline py-2 px-2">
-              <span>Take action</span>
+              <span>Use NYC&rsquo;s voice</span>
               <span aria-hidden="true">&rsaquo;</span>
             </a>
           </div>
         </div>
 
-        <!-- Studio-Framed 16:9 Architectural Nuclear Power Plant + Steam Plume Canvas -->
-        <div class="plant-frame mb-10 sm:mb-12" role="img" aria-label="Animated architectural illustration of a modern nuclear power plant with two hyperbolic cooling towers emitting clean white water vapor plumes into a crisp blue sky">
-          <!-- High-DPI Canvas for Billowing Water Vapor Plumes -->
-          <canvas id="steam-plume-canvas" class="plant-canvas"></canvas>
-
-          <!-- Foreground Architectural SVG -->
+        <!-- Studio-Framed 16:9 Architectural Twilight Nuclear Plant + Glowing NYC Skyline -->
+        <div class="plant-frame mb-10 sm:mb-12" role="img" aria-label="Realistic twilight architectural illustration of an Upstate New York lakeside nuclear power plant with two hyperbolic cooling towers emitting continuous white water vapor plumes, twin containment domes, a lit turbine hall, and high-voltage transmission pylons carrying clean electricity across dark mountains toward a glowing New York City skyline on the horizon">
           <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMax slice" class="plant-svg" fill="none" aria-hidden="true">
             <defs>
-              <!-- Concrete Sunlight-to-Shadow Gradients -->
+              <!-- Soft Blur Filter for Realistic Billowing Water Vapor -->
+              <filter id="steamBlur" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="12" />
+              </filter>
+
+              <!-- Twilight Horizon Glows -->
+              <radialGradient id="sunsetGlow" cx="22%" cy="74%" r="50%">
+                <stop offset="0%" stop-color="#F6C89F" stop-opacity="0.48" />
+                <stop offset="48%" stop-color="#D99B72" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#0D1630" stop-opacity="0" />
+              </radialGradient>
+
+              <!-- Distant NYC Skyline Electric-Blue & Warm-Amber Horizon Glow -->
+              <radialGradient id="cityGlowBlue" cx="84%" cy="60%" r="34%">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.46" />
+                <stop offset="44%" stop-color="#1D4ED8" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#0D1630" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="cityGlowWarm" cx="85%" cy="72%" r="22%">
+                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.48" />
+                <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#0D1630" stop-opacity="0" />
+              </radialGradient>
+
+              <!-- Primary Concrete Cooling Tower 3D Cylindrical Shading -->
               <linearGradient id="towerMainGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#D7DCE3" />
-                <stop offset="22%" stop-color="#EEF1F5" />
-                <stop offset="50%" stop-color="#C7CFD8" />
-                <stop offset="76%" stop-color="#8C96A5" />
-                <stop offset="100%" stop-color="#5A6372" />
+                <stop offset="0%" stop-color="#E7D8C9" />
+                <stop offset="18%" stop-color="#F2EAE1" />
+                <stop offset="46%" stop-color="#B9C4D0" />
+                <stop offset="76%" stop-color="#6B7A8C" />
+                <stop offset="100%" stop-color="#3E4B5B" />
               </linearGradient>
 
+              <!-- Secondary Concrete Cooling Tower 3D Cylindrical Shading -->
               <linearGradient id="towerSecondaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#CBD5E1" />
-                <stop offset="32%" stop-color="#E2E8F0" />
-                <stop offset="72%" stop-color="#94A3B8" />
-                <stop offset="100%" stop-color="#707E91" />
+                <stop offset="0%" stop-color="#D9CBBF" />
+                <stop offset="22%" stop-color="#E5E0DA" />
+                <stop offset="52%" stop-color="#9CAAB9" />
+                <stop offset="82%" stop-color="#5B697A" />
+                <stop offset="100%" stop-color="#384452" />
               </linearGradient>
 
+              <!-- Containment Dome Concrete Shading -->
               <linearGradient id="containmentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#FAFCFE" />
-                <stop offset="52%" stop-color="#E5EBF1" />
-                <stop offset="100%" stop-color="#B8C2CE" />
+                <stop offset="0%" stop-color="#F3ECE5" />
+                <stop offset="32%" stop-color="#D8DFE7" />
+                <stop offset="74%" stop-color="#8B99A8" />
+                <stop offset="100%" stop-color="#566474" />
               </linearGradient>
 
-              <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#CED5DD" />
-                <stop offset="100%" stop-color="#B0BAC6" />
+              <!-- Calm Lake Water Gradient -->
+              <linearGradient id="lakeWaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#274060" />
+                <stop offset="38%" stop-color="#1C314D" />
+                <stop offset="100%" stop-color="#0E1C30" />
+              </linearGradient>
+
+              <!-- Warm Window Glow -->
+              <linearGradient id="windowGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FEF3C7" />
+                <stop offset="100%" stop-color="#F59E0B" />
+              </linearGradient>
+
+              <!-- Water Reflection Fade -->
+              <linearGradient id="reflectionFade" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02" />
               </linearGradient>
             </defs>
 
-            <!-- Soft Distant Horizon Hills -->
-            <path d="M0 582 Q 280 558, 560 574 T 1200 568 L 1200 675 L 0 675 Z" fill="#B5C9DC" fill-opacity="0.45" />
-
-            <!-- High-Voltage Transmission Pylons (Carrying Clean Power South) -->
-            <g stroke="#64748B" stroke-width="1.5" stroke-opacity="0.65">
-              <path d="M1018 594 L1032 492 L1046 594 M1010 514 L1054 514 M1015 536 L1049 536 M1024 536 L1040 562 M1040 536 L1024 562" />
-              <path d="M1108 596 L1120 510 L1132 596 M1102 528 L1138 528 M1106 546 L1134 546" />
-              <path d="M1010 514 Q 1056 528, 1102 528" stroke-width="1" fill="none" />
-              <path d="M1054 514 Q 1096 528, 1138 528" stroke-width="1" fill="none" />
-              <path d="M1049 536 Q 1092 548, 1134 546" stroke-width="0.9" fill="none" />
+            <!-- Subtle Twilight Stars -->
+            <g fill="#E2E8F0" opacity="0.65">
+              <circle cx="96" cy="64" r="1.2" />
+              <circle cx="184" cy="42" r="1.4" />
+              <circle cx="290" cy="86" r="1" />
+              <circle cx="420" cy="52" r="1.3" />
+              <circle cx="612" cy="44" r="1.1" />
+              <circle cx="760" cy="72" r="1.4" />
+              <circle cx="888" cy="48" r="1.2" />
+              <circle cx="1024" cy="78" r="1.1" />
+              <circle cx="1130" cy="46" r="1.5" />
+              <circle cx="528" cy="96" r="0.9" />
+              <circle cx="954" cy="112" r="1" />
             </g>
 
-            <!-- Secondary Hyperbolic Cooling Tower (Right-Center) -->
+            <!-- Twilight & Distant NYC Atmospheric Glows -->
+            <rect x="0" y="0" width="1200" height="565" fill="url(#sunsetGlow)" />
+            <rect x="0" y="0" width="1200" height="565" fill="url(#cityGlowBlue)" />
+            <rect x="0" y="0" width="1200" height="565" fill="url(#cityGlowWarm)" />
+
+            <!-- Continuous CSS-Animated Water Vapor Plumes (Behind Tower Rims) -->
+            <g filter="url(#steamBlur)">
+              <!-- Primary Tower Plume (cx=465, top y=210) -->
+              <circle class="steam-puff-1" cx="465" cy="205" r="46" fill="#FFFFFF" style="animation-delay: 0s;" />
+              <circle class="steam-puff-1" cx="452" cy="205" r="42" fill="#F1F5F9" style="animation-delay: -1.1s;" />
+              <circle class="steam-puff-1" cx="478" cy="205" r="48" fill="#FFFFFF" style="animation-delay: -2.2s;" />
+              <circle class="steam-puff-1" cx="462" cy="205" r="44" fill="#E2E8F0" style="animation-delay: -3.4s;" />
+              <circle class="steam-puff-1" cx="474" cy="205" r="50" fill="#FFFFFF" style="animation-delay: -4.5s;" />
+              <circle class="steam-puff-1" cx="458" cy="205" r="40" fill="#F8FAFC" style="animation-delay: -5.6s;" />
+
+              <!-- Secondary Tower Plume (cx=745, top y=295) -->
+              <circle class="steam-puff-2" cx="745" cy="290" r="34" fill="#FFFFFF" style="animation-delay: -0.4s;" />
+              <circle class="steam-puff-2" cx="735" cy="290" r="32" fill="#F1F5F9" style="animation-delay: -1.6s;" />
+              <circle class="steam-puff-2" cx="755" cy="290" r="36" fill="#FFFFFF" style="animation-delay: -2.8s;" />
+              <circle class="steam-puff-2" cx="742" cy="290" r="34" fill="#E2E8F0" style="animation-delay: -4.0s;" />
+              <circle class="steam-puff-2" cx="752" cy="290" r="38" fill="#FFFFFF" style="animation-delay: -5.1s;" />
+            </g>
+
+            <!-- Distant Glowing New York City Skyline Rising Beyond the Mountains -->
+            <g opacity="0.96">
+              <!-- Far-Left Midtown / Hudson Yards Silhouettes -->
+              <rect x="836" y="424" width="18" height="96" fill="#17253B" />
+              <rect x="858" y="404" width="22" height="116" fill="#1B2B44" />
+              <rect x="884" y="418" width="16" height="102" fill="#152236" />
+
+              <!-- Empire State Building Silhouette -->
+              <g fill="#1A2942">
+                <rect x="906" y="388" width="24" height="132" />
+                <rect x="910" y="368" width="16" height="22" />
+                <rect x="914" y="352" width="8" height="18" />
+                <line x1="918" y1="322" x2="918" y2="352" stroke="#E0F2FE" stroke-width="1.6" />
+                <circle cx="918" cy="322" r="2.2" fill="#38BDF8" />
+              </g>
+
+              <!-- Central Midtown Towers -->
+              <rect x="936" y="408" width="20" height="112" fill="#142033" />
+              <rect x="960" y="392" width="26" height="128" fill="#1C2D47" />
+              <rect x="990" y="416" width="18" height="104" fill="#16243A" />
+
+              <!-- One World Trade Center (Tapered Glass Silhouette + Lit Spire) -->
+              <g>
+                <polygon points="1018,520 1024,352 1046,352 1052,520" fill="#1E3352" />
+                <polygon points="1035,352 1046,352 1052,520 1035,520" fill="#2A466E" opacity="0.55" />
+                <line x1="1035" y1="306" x2="1035" y2="352" stroke="#F8FAFC" stroke-width="1.8" />
+                <circle cx="1035" cy="306" r="2.6" fill="#7DD3FC" />
+              </g>
+
+              <!-- Lower Manhattan & Brooklyn Horizon Towers -->
+              <rect x="1058" y="412" width="22" height="108" fill="#152338" />
+              <rect x="1084" y="398" width="26" height="122" fill="#1C2E4A" />
+              <rect x="1114" y="422" width="20" height="98" fill="#142136" />
+              <rect x="1138" y="408" width="24" height="112" fill="#192A42" />
+              <rect x="1166" y="430" width="28" height="90" fill="#131F33" />
+
+              <!-- Illuminated Tiny Window Grids (Warm Gold & Cool Blue-White) -->
+              <g fill="#FEF08A" opacity="0.88">
+                <rect x="862" y="414" width="3" height="2" /><rect x="868" y="414" width="3" height="2" /><rect x="874" y="414" width="3" height="2" />
+                <rect x="862" y="424" width="3" height="2" /><rect x="874" y="424" width="3" height="2" />
+                <rect x="862" y="438" width="3" height="2" /><rect x="868" y="438" width="3" height="2" />
+                <rect x="910" y="396" width="3" height="2" /><rect x="916" y="396" width="3" height="2" /><rect x="922" y="396" width="3" height="2" />
+                <rect x="910" y="406" width="3" height="2" /><rect x="922" y="406" width="3" height="2" />
+                <rect x="910" y="418" width="3" height="2" /><rect x="916" y="418" width="3" height="2" /><rect x="922" y="418" width="3" height="2" />
+                <rect x="965" y="402" width="3" height="2" /><rect x="972" y="402" width="3" height="2" /><rect x="979" y="402" width="3" height="2" />
+                <rect x="965" y="414" width="3" height="2" /><rect x="979" y="414" width="3" height="2" />
+                <rect x="965" y="428" width="3" height="2" /><rect x="972" y="428" width="3" height="2" />
+                <rect x="1062" y="422" width="3" height="2" /><rect x="1070" y="422" width="3" height="2" />
+                <rect x="1089" y="408" width="3" height="2" /><rect x="1096" y="408" width="3" height="2" /><rect x="1103" y="408" width="3" height="2" />
+                <rect x="1089" y="420" width="3" height="2" /><rect x="1103" y="420" width="3" height="2" />
+                <rect x="1143" y="418" width="3" height="2" /><rect x="1151" y="418" width="3" height="2" />
+              </g>
+              <g fill="#BAE6FD" opacity="0.92">
+                <rect x="913" y="374" width="10" height="2" />
+                <rect x="915" y="382" width="6" height="2" />
+                <rect x="1028" y="364" width="4" height="2" /><rect x="1038" y="364" width="4" height="2" />
+                <rect x="1027" y="376" width="4" height="2" /><rect x="1033" y="376" width="4" height="2" /><rect x="1039" y="376" width="4" height="2" />
+                <rect x="1026" y="390" width="4" height="2" /><rect x="1038" y="390" width="4" height="2" />
+                <rect x="1025" y="404" width="4" height="2" /><rect x="1032" y="404" width="4" height="2" /><rect x="1039" y="404" width="4" height="2" />
+                <rect x="1025" y="418" width="4" height="2" /><rect x="1039" y="418" width="4" height="2" />
+                <rect x="940" y="418" width="3" height="2" /><rect x="947" y="418" width="3" height="2" />
+                <rect x="1118" y="432" width="3" height="2" /><rect x="1125" y="432" width="3" height="2" />
+                <rect x="1172" y="440" width="3" height="2" /><rect x="1180" y="440" width="3" height="2" />
+              </g>
+            </g>
+
+            <!-- Distant Layered Dark Twilight Mountain Silhouettes (Hudson Valley / Catskills) -->
+            <path d="M0 536 Q 150 458, 330 498 T 690 470 Q 820 446, 940 486 T 1200 478 L 1200 568 L 0 568 Z" fill="#1F3248" fill-opacity="0.88" />
+            <path d="M0 552 Q 210 502, 460 526 T 890 508 T 1200 524 L 1200 568 L 0 568 Z" fill="#162436" fill-opacity="0.95" />
+
+            <!-- High-Voltage Transmission Corridor (Switchyard -> Foothills -> Mountains -> Lit NYC) -->
+            <g stroke="#243242" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Distant Foothill Pylon 2 (Toward NYC Skyline) -->
+              <g stroke-width="1.3" opacity="0.82">
+                <path d="M1112 560 L1124 468 L1136 560 M1102 486 L1146 486 M1107 506 L1141 506 M1116 506 L1132 534 M1132 506 L1116 534" />
+                <path d="M1114 534 L1134 560 M1134 534 L1114 560" />
+              </g>
+              <!-- Foreground Steel Lattice Pylon 1 -->
+              <g stroke-width="1.8" opacity="0.94">
+                <path d="M982 564 L1000 426 L1018 564" />
+                <path d="M968 450 L1032 450 M974 476 L1026 476 M980 502 L1020 502" />
+                <path d="M991 450 L1009 476 M1009 450 L991 476 M988 476 L1012 502 M1012 476 L988 502 M986 502 L1014 534 M1014 502 L986 534 M984 534 L1016 564 M1016 534 L984 564" />
+                <line x1="972" y1="450" x2="972" y2="459" stroke="#CBD5E1" stroke-width="1.5" />
+                <line x1="1028" y1="450" x2="1028" y2="459" stroke="#CBD5E1" stroke-width="1.5" />
+                <line x1="978" y1="476" x2="978" y2="485" stroke="#CBD5E1" stroke-width="1.5" />
+                <line x1="1022" y1="476" x2="1022" y2="485" stroke="#CBD5E1" stroke-width="1.5" />
+              </g>
+              <!-- Catenary Power Lines Carrying Clean Power Toward the City -->
+              <g stroke="#BAE6FD" stroke-opacity="0.65" stroke-width="1.2" fill="none">
+                <path d="M892 508 Q 932 500, 972 459" />
+                <path d="M912 508 Q 946 502, 978 485" />
+                <path d="M972 459 Q 1038 484, 1102 486" />
+                <path d="M1028 459 Q 1086 484, 1146 486" />
+                <path d="M978 485 Q 1042 508, 1107 506" />
+                <path d="M1022 485 Q 1082 508, 1141 506" />
+                <path d="M1146 486 Q 1175 496, 1200 494" />
+                <path d="M1141 506 Q 1175 516, 1200 514" />
+              </g>
+            </g>
+
+            <!-- Electrical Switchyard -->
             <g>
-              <ellipse cx="838" cy="602" rx="145" ry="12" fill="#1D1D1F" fill-opacity="0.1" />
-              <path d="M754 342 C 776 438, 774 518, 722 598 L 926 598 C 874 518, 872 438, 894 342 Z" fill="url(#towerSecondaryGrad)" />
-              <ellipse cx="824" cy="342" rx="70" ry="8.5" fill="#7D8B9D" />
-              <ellipse cx="824" cy="342" rx="63" ry="6" fill="#525D6B" />
-              <!-- Diagonal X-Frame Base Columns -->
-              <rect x="722" y="580" width="204" height="18" fill="#1D1D1F" fill-opacity="0.62" />
+              <rect x="854" y="534" width="96" height="30" rx="2" fill="#334155" />
+              <rect x="866" y="518" width="18" height="18" rx="2" fill="#64748B" />
+              <rect x="894" y="518" width="18" height="18" rx="2" fill="#64748B" />
+              <rect x="922" y="520" width="16" height="16" rx="2" fill="#475569" />
+              <g stroke="#94A3B8" stroke-width="1.4">
+                <line x1="875" y1="504" x2="875" y2="518" />
+                <line x1="903" y1="504" x2="903" y2="518" />
+                <line x1="930" y1="508" x2="930" y2="520" />
+                <line x1="868" y1="508" x2="936" y2="508" />
+              </g>
+            </g>
+
+            <!-- Secondary Hyperbolic Cooling Tower (Right-Center, cx=745, top y=295) -->
+            <g>
+              <rect x="652" y="541" width="186" height="23" fill="#0F172A" fill-opacity="0.82" />
+              <path d="M682 295 C 702 390, 698 470, 650 544 L 840 544 C 792 470, 788 390, 808 295 Z" fill="url(#towerSecondaryGrad)" />
+              <g stroke="#1E293B" stroke-opacity="0.14" stroke-width="1">
+                <path d="M686 330 Q 745 335, 804 330" />
+                <path d="M691 372 Q 745 377, 799 372" />
+                <path d="M691 418 Q 745 424, 799 418" />
+                <path d="M681 468 Q 745 475, 809 468" />
+                <path d="M666 514 Q 745 522, 824 514" />
+              </g>
+              <ellipse cx="745" cy="295" rx="63" ry="8" fill="#8B99A8" />
+              <ellipse cx="745" cy="295" rx="56" ry="5.5" fill="#3B4756" />
               <g stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round">
-                <path d="M730 598 L740 580 L750 598 M750 598 L760 580 L770 598 M770 598 L780 580 L790 598 M790 598 L800 580 L810 598 M810 598 L820 580 L830 598 M830 598 L840 580 L850 598 M850 598 L860 580 L870 598 M870 598 L880 580 L890 598 M890 598 L900 580 L910 598" />
+                <path d="M656 564 L665 544 L674 564 M674 564 L683 544 L692 564 M692 564 L701 544 L710 564 M710 564 L719 544 L728 564 M728 564 L737 544 L746 564 M746 564 L755 544 L764 564 M764 564 L773 544 L782 564 M782 564 L791 544 L800 564 M800 564 L809 544 L818 564 M818 564 L827 544 L836 564" />
               </g>
             </g>
 
-            <!-- Turbine Hall & Cylindrical Concrete Containment Dome (Left) -->
+            <!-- Twin Reinforced-Concrete Reactor Containment Domes & Lit Turbine Hall -->
             <g>
-              <!-- Turbine Hall -->
-              <rect x="64" y="522" width="168" height="78" rx="4" fill="#CBD5E1" />
-              <rect x="64" y="522" width="168" height="10" fill="#94A3B8" />
-              <g fill="#64748B" opacity="0.45">
-                <rect x="82" y="544" width="20" height="26" rx="2" />
-                <rect x="114" y="544" width="20" height="26" rx="2" />
-                <rect x="146" y="544" width="20" height="26" rx="2" />
+              <rect x="44" y="478" width="166" height="86" rx="3" fill="#475569" />
+              <rect x="44" y="478" width="166" height="10" fill="#334155" />
+              <rect x="66" y="468" width="22" height="10" rx="1" fill="#64748B" />
+              <rect x="104" y="468" width="22" height="10" rx="1" fill="#64748B" />
+              <path d="M190 492 L222 492 M190 504 L222 504" stroke="#94A3B8" stroke-width="2.5" />
+              <g fill="url(#windowGlow)">
+                <rect x="60" y="502" width="18" height="26" rx="1.5" />
+                <rect x="88" y="502" width="18" height="26" rx="1.5" />
+                <rect x="116" y="502" width="18" height="26" rx="1.5" />
+                <rect x="144" y="502" width="18" height="26" rx="1.5" />
+                <rect x="172" y="502" width="18" height="26" rx="1.5" />
               </g>
-              <!-- Containment Dome -->
-              <path d="M214 494 C 214 446, 318 446, 318 494 L 318 600 L 214 600 Z" fill="url(#containmentGrad)" />
-              <line x1="214" y1="498" x2="318" y2="498" stroke="#94A3B8" stroke-width="1.5" />
-              <rect x="236" y="528" width="60" height="72" fill="#D2DAE3" opacity="0.55" />
+
+              <path d="M276 472 C 276 432, 356 432, 356 472 L 356 564 L 276 564 Z" fill="url(#containmentGrad)" opacity="0.92" />
+              <line x1="276" y1="474" x2="356" y2="474" stroke="#64748B" stroke-width="1.4" />
+
+              <path d="M188 456 C 188 408, 286 408, 286 456 L 286 564 L 188 564 Z" fill="url(#containmentGrad)" />
+              <line x1="188" y1="460" x2="286" y2="460" stroke="#64748B" stroke-width="1.8" />
+              <line x1="188" y1="496" x2="286" y2="496" stroke="#475569" stroke-opacity="0.35" stroke-width="1.2" />
+              <rect x="180" y="528" width="114" height="36" rx="2" fill="#334155" />
+              <rect x="196" y="538" width="24" height="10" rx="1" fill="url(#windowGlow)" opacity="0.9" />
+              <rect x="230" y="538" width="24" height="10" rx="1" fill="url(#windowGlow)" opacity="0.9" />
             </g>
 
-            <!-- Primary Foreground Hyperbolic Cooling Tower (Center-Left) -->
+            <!-- Primary Foreground Hyperbolic Cooling Tower (Center-Left, cx=465, top y=210) -->
             <g>
-              <ellipse cx="545" cy="608" rx="220" ry="18" fill="#1D1D1F" fill-opacity="0.14" />
-              <path d="M442 232 C 472 368, 470 482, 368 600 L 702 600 C 600 482, 598 368, 628 232 Z" fill="url(#towerMainGrad)" />
-              <ellipse cx="535" cy="232" rx="93" ry="11" fill="#717C8A" />
-              <ellipse cx="535" cy="232" rx="85" ry="8" fill="#464E59" />
-
-              <!-- Subtle Architectural Ribbing -->
-              <path d="M486 242 C 504 372, 502 480, 438 598" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5" />
-              <path d="M535 243 C 535 372, 535 480, 535 598" stroke="#1D1D1F" stroke-opacity="0.08" stroke-width="1.5" />
-              <path d="M584 242 C 566 372, 568 480, 632 598" stroke="#1D1D1F" stroke-opacity="0.14" stroke-width="1.5" />
-
-              <!-- Diagonal X-Frame Concrete Base Columns -->
-              <rect x="366" y="576" width="338" height="24" fill="#1D1D1F" fill-opacity="0.72" />
-              <g stroke="#D5DCE4" stroke-width="3.2" stroke-linecap="round">
-                <path d="M376 600 L390 576 L404 600 M404 600 L418 576 L432 600 M432 600 L446 576 L460 600 M460 600 L474 576 L488 600 M488 600 L502 576 L516 600 M516 600 L530 576 L544 600 M544 600 L558 576 L572 600 M572 600 L586 576 L600 600 M600 600 L614 576 L628 600 M628 600 L642 576 L656 600 M656 600 L670 576 L684 600" />
+              <rect x="330" y="535" width="270" height="29" fill="#0A101A" fill-opacity="0.86" />
+              <path d="M380 210 C 406 338, 402 440, 326 538 L 604 538 C 528 440, 524 338, 550 210 Z" fill="url(#towerMainGrad)" />
+              <g stroke="#1E293B" stroke-opacity="0.15" stroke-width="1.1">
+                <path d="M386 254 Q 465 261, 544 254" />
+                <path d="M393 306 Q 465 313, 537 306" />
+                <path d="M395 364 Q 465 372, 535 364" />
+                <path d="M386 426 Q 465 435, 544 426" />
+                <path d="M366 486 Q 465 496, 564 486" />
+              </g>
+              <path d="M418 220 C 434 342, 430 442, 386 538" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" />
+              <path d="M512 220 C 496 342, 500 442, 544 538" stroke="#0F172A" stroke-opacity="0.18" stroke-width="1.5" />
+              <ellipse cx="465" cy="210" rx="85" ry="10.5" fill="#8B99A8" />
+              <ellipse cx="465" cy="210" rx="77" ry="7.5" fill="#323D4B" />
+              <g stroke="#D5DCE4" stroke-width="3" stroke-linecap="round">
+                <path d="M334 564 L346 538 L358 564 M358 564 L370 538 L382 564 M382 564 L394 538 L406 564 M406 564 L418 538 L430 564 M430 564 L442 538 L454 564 M454 564 L466 538 L478 564 M478 564 L490 538 L502 564 M502 564 L514 538 L526 564 M526 564 L538 538 L550 564 M550 564 L562 538 L574 564 M574 564 L586 538 L598 564" />
               </g>
             </g>
 
-            <!-- Clean Architectural Ground Apron -->
-            <rect x="0" y="600" width="1200" height="75" fill="url(#groundGrad)" />
-            <line x1="0" y1="600" x2="1200" y2="600" stroke="#94A3B8" stroke-width="1.5" />
+            <!-- Shoreline Embankment -->
+            <rect x="0" y="560" width="1200" height="8" fill="#1E293B" />
+
+            <!-- Calm Twilight Lake Foreground with Soft Reflections -->
+            <rect x="0" y="568" width="1200" height="107" fill="url(#lakeWaterGrad)" />
+            <path d="M342 568 L588 568 L552 662 L378 662 Z" fill="url(#reflectionFade)" opacity="0.55" />
+            <path d="M664 568 L826 568 L802 648 L688 648 Z" fill="url(#reflectionFade)" opacity="0.4" />
+            <path d="M192 568 L284 568 L274 636 L202 636 Z" fill="url(#reflectionFade)" opacity="0.38" />
+            <g fill="#F59E0B" opacity="0.32">
+              <rect x="62" y="574" width="14" height="44" rx="4" />
+              <rect x="90" y="574" width="14" height="38" rx="4" />
+              <rect x="118" y="574" width="14" height="46" rx="4" />
+              <rect x="146" y="574" width="14" height="36" rx="4" />
+              <rect x="174" y="574" width="14" height="42" rx="4" />
+              <rect x="198" y="574" width="20" height="28" rx="4" />
+              <rect x="232" y="574" width="20" height="26" rx="4" />
+            </g>
+            <g stroke="#E2E8F0" stroke-opacity="0.16" stroke-width="1.2" stroke-linecap="round">
+              <line x1="48" y1="586" x2="260" y2="586" />
+              <line x1="360" y1="594" x2="580" y2="594" />
+              <line x1="680" y1="588" x2="830" y2="588" />
+              <line x1="120" y1="614" x2="320" y2="614" />
+              <line x1="410" y1="626" x2="620" y2="626" />
+              <line x1="720" y1="620" x2="910" y2="620" />
+              <line x1="240" y1="648" x2="520" y2="648" />
+            </g>
           </svg>
 
-          <!-- Top-Left Clean Water Vapor Status Pill -->
-          <div class="absolute top-4 left-4 sm:top-5 sm:left-5 z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/88 backdrop-blur-md border border-black/5 shadow-sm">
+          <!-- Top-Left Clean Water Vapor Frosted Pill Badge -->
+          <div class="absolute top-4 left-4 sm:top-5 sm:left-5 z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-black/5 shadow-sm">
             <span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>
             <span class="font-mono-tech text-[11px] font-medium text-[#1D1D1F]">
               100% Water Vapor &middot; 0g CO&#8322; Emissions
             </span>
           </div>
-
-          <!-- Bottom-Right Pause Steam / Play Steam Toggle Button -->
-          <button type="button" id="plume-toggle-btn" aria-pressed="false" aria-label="Pause cooling tower steam animation" class="btn-pill absolute bottom-4 right-4 sm:bottom-5 sm:right-5 z-10 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0A0C10]/80 hover:bg-[#0A0C10]/95 backdrop-blur-md text-white text-xs font-medium border border-white/15">
-            <span id="plume-toggle-icon" aria-hidden="true">&#10074;&#10074;</span>
-            <span id="plume-toggle-text">Pause Steam</span>
-          </button>
         </div>
 
-        <!-- 3-Column Verified Hard-Fact Strip Separated by Hairline Rules -->
-        <div class="grid grid-cols-1 md:grid-cols-3 border-y border-[#E5E5EA] divide-y md:divide-y-0 md:divide-x divide-[#E5E5EA]">
-          <div class="py-5 md:pr-6">
-            <p class="font-mono-tech text-2xl sm:text-3xl font-semibold text-[#1D1D1F] tracking-tight mb-1">
-              87% vs. 4%
-            </p>
-            <p class="text-sm text-[#515154] leading-snug">
-              Upstate vs. Downstate zero-emission power (NYISO, 2026a)
-            </p>
+        <!-- 3-Column Hairline Hard-Fact Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E5EA] border-y border-[#E5E5EA] py-6">
+          <div class="py-3 sm:py-0 sm:px-6 text-center">
+            <p class="font-mono-tech text-2xl sm:text-3xl font-bold text-[#1D1D1F] tracking-tight">87% vs. 4%</p>
+            <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">Upstate vs. Downstate / NYC zero-emission electricity (NYISO, 2026)</p>
           </div>
-          <div class="py-5 md:px-6">
-            <p class="font-mono-tech text-2xl sm:text-3xl font-semibold text-[#1D1D1F] tracking-tight mb-1">
-              60% of NY GDP
-            </p>
-            <p class="text-sm text-[#515154] leading-snug">
-              Generated by NYC, plus 54.5% of state revenues
-            </p>
+          <div class="py-3 sm:py-0 sm:px-6 text-center">
+            <p class="font-mono-tech text-2xl sm:text-3xl font-bold text-[#0071E3] tracking-tight">60% of NY GDP</p>
+            <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">NYC&rsquo;s share of state GDP &amp; 54.5% of state revenues (CUNY ISLG &amp; The New School, 2025)</p>
           </div>
-          <div class="py-5 md:pl-6">
-            <p class="font-mono-tech text-2xl sm:text-3xl font-semibold text-[#1D1D1F] tracking-tight mb-1">
-              $47&ndash;54B Saved
-            </p>
-            <p class="text-sm text-[#515154] leading-snug">
-              Projected NY clean-energy savings by 2050 with nuclear
-            </p>
+          <div class="py-3 sm:py-0 sm:px-6 text-center">
+            <p class="font-mono-tech text-2xl sm:text-3xl font-bold text-[#1D1D1F] tracking-tight">$47&ndash;54B Saved</p>
+            <p class="text-xs sm:text-sm text-[#6E6E73] mt-1">Projected NY system savings by 2050 with new nuclear (NYSERDA, 2026)</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 2: APPLE-STYLE HORIZONTAL "Explore the case." LINEUP
+         3. HORIZONTAL 5-CARD APPLE-STYLE CAROUSEL ("Explore the case.")
          ====================================================================== -->
     <section id="case" class="bg-[#F5F5F7] py-20 sm:py-28 border-t border-[#E5E5EA]">
       <div class="container-edge">
-        <!-- Section Header Row -->
+        <!-- Section Header Row with Compare Link + Carousel Prev/Next Controls -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <p class="font-mono-tech text-xs uppercase tracking-[0.12em] text-[#0071E3] mb-2">
               FIVE VERIFIED ARGUMENTS
             </p>
-            <h2 class="display-tight text-4xl sm:text-5xl font-bold text-[#1D1D1F]">
+            <h2 class="display-tight text-3xl sm:text-5xl font-bold text-[#1D1D1F]">
               Explore the case.
             </h2>
           </div>
 
-          <button type="button" id="open-compare-btn" class="inline-flex items-center gap-1 text-sm sm:text-base font-semibold text-[#0071E3] hover:underline self-start sm:self-end">
-            <span>Compare all 5 arguments</span>
-            <span aria-hidden="true">&rsaquo;</span>
-          </button>
+          <div class="flex items-center justify-between sm:justify-end gap-5">
+            <button type="button" id="open-compare-btn" class="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#0071E3] hover:underline py-1">
+              <span>Compare all 5 arguments</span>
+              <span aria-hidden="true">&rsaquo;</span>
+            </button>
+
+            <!-- Circular Apple-Style Prev/Next Arrow Controls -->
+            <div class="flex items-center gap-2.5" aria-label="Carousel navigation">
+              <button type="button" id="carousel-prev" class="carousel-nav-btn" aria-label="Previous argument card">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button type="button" id="carousel-next" class="carousel-nav-btn" aria-label="Next argument card">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- Horizontal Scroll-Snap Carousel -->
-        <div id="lineup-track" class="lineup-track" role="region" aria-label="Five arguments for nuclear energy in New York City">
+        <!-- Horizontal Scrollable Card Lineup Track -->
+        <div id="carousel-track" class="carousel-track" role="region" aria-label="Five verified arguments carousel">
 
-          <!-- CARD 1: 01 · THE CLEAN ENERGY GAP -->
-          <article class="lineup-card">
-            <div class="lineup-visual bg-[#F5F5F7] p-5 mb-5">
-              <svg viewBox="0 0 280 180" class="w-full h-full" aria-hidden="true">
-                <text x="14" y="24" fill="#515154" font-size="10" font-family="JetBrains Mono, monospace">ZERO-EMISSION POWER</text>
-                <!-- Upstate 87% Bar -->
-                <text x="14" y="56" fill="#1D1D1F" font-size="11" font-family="Plus Jakarta Sans, sans-serif" font-weight="700">Upstate NY</text>
-                <text x="266" y="56" text-anchor="end" fill="#0071E3" font-size="12" font-family="JetBrains Mono, monospace" font-weight="600">87%</text>
-                <rect x="14" y="64" width="252" height="20" rx="10" fill="#E5E5EA" />
-                <rect x="14" y="64" width="219" height="20" rx="10" fill="#0071E3" />
-                <!-- Congested Bottleneck Divider -->
-                <line x1="14" y1="102" x2="108" y2="102" stroke="#C25E00" stroke-width="1.5" stroke-dasharray="4 3" />
-                <rect x="114" y="92" width="52" height="20" rx="10" fill="#FFF4EB" stroke="#C25E00" stroke-width="1.2" />
-                <text x="140" y="105" text-anchor="middle" fill="#C25E00" font-size="8.5" font-family="JetBrains Mono, monospace" font-weight="600">GRID JAM</text>
-                <line x1="172" y1="102" x2="266" y2="102" stroke="#C25E00" stroke-width="1.5" stroke-dasharray="4 3" />
-                <!-- Downstate NYC 4% Bar -->
-                <text x="14" y="136" fill="#1D1D1F" font-size="11" font-family="Plus Jakarta Sans, sans-serif" font-weight="700">Downstate NYC</text>
-                <text x="266" y="136" text-anchor="end" fill="#1D1D1F" font-size="12" font-family="JetBrains Mono, monospace" font-weight="600">4%</text>
-                <rect x="14" y="144" width="252" height="20" rx="10" fill="#E5E5EA" />
-                <rect x="14" y="144" width="16" height="20" rx="8" fill="#1D1D1F" />
-              </svg>
+          <!-- CARD 01 (Light Panel) -->
+          <article class="carousel-card bg-white border border-[#E5E5EA] shadow-sm p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#0071E3]">
+                  01 &middot; TWO GRIDS
+                </span>
+                <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]">
+                  87% Upstate &middot; 4% NYC
+                </span>
+              </div>
+
+              <div class="w-16 h-16 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] flex items-center justify-center mb-6">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+
+              <h3 class="display-tight text-2xl sm:text-[26px] font-bold text-[#1D1D1F] leading-snug mb-4">
+                Upstate is 87% clean. NYC is 4%.
+              </h3>
+              <ul class="space-y-2.5 text-sm text-[#6E6E73] leading-relaxed mb-7">
+                <li><strong class="text-[#1D1D1F] font-semibold">The gap:</strong> Upstate runs 87% zero-emission. Downstate and NYC run just 4% clean (NYISO, 2026).</li>
+                <li><strong class="text-[#1D1D1F] font-semibold">The bottleneck:</strong> Power lines from Upstate to NYC are too full to carry enough clean power south.</li>
+                <li><strong class="text-[#1D1D1F] font-semibold">Why it matters:</strong> In the June 2025 heatwave, old NYC peaker turbines made just <strong class="text-[#1D1D1F] font-semibold">2.5%</strong> of the city&rsquo;s power&mdash;but caused <strong class="text-[#1D1D1F] font-semibold">28%</strong> of its smog-forming NOx pollution (NYISO, 2026).</li>
+              </ul>
             </div>
-            <span class="font-mono-tech text-[11px] font-semibold text-[#0071E3] mb-1.5">01 &middot; THE CLEAN ENERGY GAP</span>
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F] mb-2">Upstate Runs Clean. NYC Runs on Fossil Fuels.</h3>
-            <p class="text-sm text-[#515154] leading-relaxed mb-4">
-              Upstate New York gets 87% of its power from zero-emission nuclear and hydro, while Downstate NYC gets just 4% locally. Congested power lines trap clean energy up north, leaving NYC neighborhoods with dirty fossil-fuel plants.
-            </p>
-            <p class="font-mono-tech text-xs font-medium text-[#1D1D1F] bg-[#F5F5F7] px-3 py-1 rounded-full mb-6">
-              87% vs. 4% Clean Power
-            </p>
-            <div class="mt-auto">
-              <button type="button" data-arg="1" class="open-arg-modal btn-pill px-6 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-semibold">
+
+            <div>
+              <button type="button" data-arg="1" class="open-arg-modal btn-pill inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-semibold">
                 Learn more
               </button>
             </div>
           </article>
 
-          <!-- CARD 2: 02 · SURGING DEMAND -->
-          <article class="lineup-card">
-            <div class="lineup-visual bg-[#0A0C10] p-5 mb-5">
-              <svg viewBox="0 0 280 180" class="w-full h-full" aria-hidden="true">
-                <text x="14" y="24" fill="#9CA3AF" font-size="10" font-family="JetBrains Mono, monospace">SHARED GRID DEMAND</text>
-                <!-- 2033 Shortfall Threshold Line -->
-                <line x1="14" y1="68" x2="266" y2="68" stroke="#E07A22" stroke-width="1.5" stroke-dasharray="5 4" />
-                <text x="266" y="60" text-anchor="end" fill="#E07A22" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="600">2033 Shortfall</text>
-                <!-- Dual Demand Labels -->
-                <rect x="14" y="38" width="128" height="20" rx="10" fill="#1F2937" stroke="#374151" />
-                <text x="78" y="51" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">AI &amp; Cloud Data Centers</text>
-                <rect x="14" y="78" width="142" height="20" rx="10" fill="#1F2937" stroke="#374151" />
-                <text x="85" y="91" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">New Housing &amp; Electric Homes</text>
-                <!-- Upward Curve -->
-                <path d="M18 152 C 94 148, 152 114, 256 36" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" />
-                <circle cx="256" cy="36" r="5.5" fill="#38BDF8" />
-                <text x="18" y="168" fill="#9CA3AF" font-size="9" font-family="JetBrains Mono, monospace">2026</text>
-                <text x="256" y="168" text-anchor="end" fill="#FFFFFF" font-size="9" font-family="JetBrains Mono, monospace" font-weight="600">2050 (+30%)</text>
-              </svg>
+          <!-- CARD 02 (Obsidian / Dark Panel) -->
+          <article class="carousel-card bg-[#0B0F17] text-white border border-white/10 shadow-lg p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#38BDF8]">
+                  02 &middot; SURGING DEMAND
+                </span>
+                <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white border border-white/15">
+                  ~2,700 MW Planned &middot; 14,000+ MW Queue
+                </span>
+              </div>
+
+              <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-6">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+                </svg>
+              </div>
+
+              <h3 class="display-tight text-2xl sm:text-[26px] font-bold text-white leading-snug mb-4">
+                NYC power demand is climbing fast.
+              </h3>
+              <ul class="space-y-2.5 text-sm text-[#A1A1AA] leading-relaxed mb-7">
+                <li><strong class="text-white font-semibold">All-electric homes:</strong> NYC has 8.58M residents, and Local Laws 97 &amp; 154 shift buildings off gas to electric heat and stoves.</li>
+                <li><strong class="text-white font-semibold">Big new loads:</strong> NYISO tracks ~2,700 MW of planned large loads (~1,700 MW data centers + ~1,000 MW manufacturing) and 14,000+ MW proposed.</li>
+                <li><strong class="text-white font-semibold">Why it matters:</strong> Adding electric heat and data centers on a 96%-fossil Downstate grid locks in more gas burning unless 24/7 clean power grows too.</li>
+              </ul>
             </div>
-            <span class="font-mono-tech text-[11px] font-semibold text-[#0071E3] mb-1.5">02 &middot; SURGING DEMAND</span>
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F] mb-2">Urban Housing, Electric Homes &amp; Data Centers Are Squeezing the Grid.</h3>
-            <p class="text-sm text-[#515154] leading-relaxed mb-4">
-              Rising urbanization, dense new housing, and all-electric homes are pushing NYC power demand up fast&mdash;at the same time AI and cloud data centers pull from New York&rsquo;s shared grid. Shortfalls start by 2033.
-            </p>
-            <p class="font-mono-tech text-xs font-medium text-[#1D1D1F] bg-[#F5F5F7] px-3 py-1 rounded-full mb-6">
-              +25&ndash;30% NYC Demand
-            </p>
-            <div class="mt-auto">
-              <button type="button" data-arg="2" class="open-arg-modal btn-pill px-6 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-semibold">
+
+            <div>
+              <button type="button" data-arg="2" class="open-arg-modal btn-pill inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-semibold">
                 Learn more
               </button>
             </div>
           </article>
 
-          <!-- CARD 3: 03 · THE INDIAN POINT LESSON -->
-          <article class="lineup-card">
-            <div class="lineup-visual bg-[#F5F5F7] p-5 mb-5">
-              <svg viewBox="0 0 280 180" class="w-full h-full" aria-hidden="true">
-                <text x="14" y="24" fill="#515154" font-size="10" font-family="JetBrains Mono, monospace">2021 CLOSURE SHIFT</text>
-                <!-- Clean Nuclear Block (Pre-2021) -->
-                <rect x="18" y="64" width="76" height="78" rx="10" fill="#E8F2FC" stroke="#0071E3" stroke-width="1.5" />
-                <text x="56" y="98" text-anchor="middle" fill="#1D1D1F" font-size="14" font-family="JetBrains Mono, monospace" font-weight="700">~25%</text>
-                <text x="56" y="116" text-anchor="middle" fill="#0071E3" font-size="9" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">Zero-Carbon</text>
-                <text x="56" y="160" text-anchor="middle" fill="#515154" font-size="9" font-family="JetBrains Mono, monospace">Pre-2021</text>
+          <!-- CARD 03 (Light Panel) -->
+          <article class="carousel-card bg-white border border-[#E5E5EA] shadow-sm p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#0071E3]">
+                  03 &middot; INDIAN POINT
+                </span>
+                <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]">
+                  ~2,080 MW Lost &middot; &gt;90% Fossil Fuels
+                </span>
+              </div>
 
-                <!-- Arrow -->
-                <path d="M104 103 L132 103 M126 97 L133 103 L126 109" stroke="#C25E00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <div class="w-16 h-16 rounded-2xl bg-[#FFF7ED] border border-[#FFEDD5] flex items-center justify-center mb-6">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C25E00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 17l6-6 4 4 8-8" />
+                  <path d="M17 7h4v4" />
+                </svg>
+              </div>
 
-                <!-- Rising Gas & Price Bars -->
-                <rect x="148" y="104" width="28" height="38" rx="6" fill="#CBD5E1" />
-                <text x="162" y="160" text-anchor="middle" fill="#515154" font-size="8.5" font-family="JetBrains Mono, monospace">&lt;20¢</text>
-                <rect x="186" y="82" width="28" height="60" rx="6" fill="#D98A46" />
-                <text x="200" y="160" text-anchor="middle" fill="#515154" font-size="8.5" font-family="JetBrains Mono, monospace">Gas</text>
-                <rect x="224" y="54" width="32" height="88" rx="6" fill="#C25E00" />
-                <text x="240" y="160" text-anchor="middle" fill="#1D1D1F" font-size="8.5" font-family="JetBrains Mono, monospace" font-weight="600">&gt;26¢</text>
-                <text x="240" y="45" text-anchor="middle" fill="#C25E00" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="600">kWh</text>
-              </svg>
+              <h3 class="display-tight text-2xl sm:text-[26px] font-bold text-[#1D1D1F] leading-snug mb-4">
+                Closing nuclear brought back gas.
+              </h3>
+              <ul class="space-y-2.5 text-sm text-[#6E6E73] leading-relaxed mb-7">
+                <li><strong class="text-[#1D1D1F] font-semibold">What happened:</strong> Indian Point&rsquo;s ~2,080 MW of clean power closed in 2020&ndash;2021 over 1970s safety and siting worries.</li>
+                <li><strong class="text-[#1D1D1F] font-semibold">What replaced it:</strong> Natural gas filled the hole, pushing Downstate generation past 90% fossil fuels (Potomac Economics, 2026).</li>
+                <li><strong class="text-[#1D1D1F] font-semibold">Why it matters:</strong> MIT found retiring U.S. nuclear plants forces fossil plants to run more&mdash;linked to ~5,230 extra premature air-pollution deaths a year (Freese et al., 2023).</li>
+              </ul>
             </div>
-            <span class="font-mono-tech text-[11px] font-semibold text-[#C25E00] mb-1.5">03 &middot; THE INDIAN POINT LESSON</span>
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F] mb-2">Why Indian Point Closed&mdash;and What Replaced It.</h3>
-            <p class="text-sm text-[#515154] leading-relaxed mb-4">
-              Indian Point supplied roughly 25% of NYC&rsquo;s electricity with zero carbon for decades. After it closed in 2021 over aging hardware, Hudson River concerns, and operating costs, natural gas filled the gap.
-            </p>
-            <p class="font-mono-tech text-xs font-medium text-[#1D1D1F] bg-[#F5F5F7] px-3 py-1 rounded-full mb-6">
-              ~25% NYC Power Lost
-            </p>
-            <div class="mt-auto">
-              <button type="button" data-arg="3" class="open-arg-modal btn-pill px-6 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-semibold">
+
+            <div>
+              <button type="button" data-arg="3" class="open-arg-modal btn-pill inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-semibold">
                 Learn more
               </button>
             </div>
           </article>
 
-          <!-- CARD 4: 04 · MODULAR NUCLEAR -->
-          <article class="lineup-card">
-            <div class="lineup-visual bg-[#0A0C10] p-5 mb-5">
-              <svg viewBox="0 0 280 180" class="w-full h-full" aria-hidden="true">
-                <text x="14" y="24" fill="#9CA3AF" font-size="10" font-family="JetBrains Mono, monospace">UPSTATE SMRs &rarr; NYC</text>
-                <!-- Compact Modular Reactor Units (Left) -->
-                <rect x="18" y="54" width="32" height="72" rx="16" fill="#1F2937" stroke="#0071E3" stroke-width="1.5" />
-                <rect x="27" y="74" width="14" height="32" rx="5" fill="#0071E3" />
-                <rect x="58" y="54" width="32" height="72" rx="16" fill="#1F2937" stroke="#0071E3" stroke-width="1.5" />
-                <rect x="67" y="74" width="14" height="32" rx="5" fill="#0071E3" />
-                <text x="54" y="148" text-anchor="middle" fill="#93C5FD" font-size="9" font-family="JetBrains Mono, monospace">SMR Units</text>
+          <!-- CARD 04 (Obsidian / Dark Panel) -->
+          <article class="carousel-card bg-[#0B0F17] text-white border border-white/10 shadow-lg p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#38BDF8]">
+                  04 &middot; MODERN NUCLEAR
+                </span>
+                <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-white border border-white/15">
+                  177M+ Safe Navy Miles &middot; $47&ndash;54B Saved
+                </span>
+              </div>
 
-                <!-- High-Voltage Transmission Pylon & Bright Lines (Center) -->
-                <path d="M90 78 Q 144 64, 196 78" fill="none" stroke="#38BDF8" stroke-width="2" />
-                <path d="M90 96 Q 144 82, 196 96" fill="none" stroke="#0071E3" stroke-width="2" />
-                <path d="M132 134 L144 58 L156 134 M126 76 L162 76 M130 96 L158 96" stroke="#9CA3AF" stroke-width="1.8" fill="none" />
-                <text x="144" y="152" text-anchor="middle" fill="#9CA3AF" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif">Upgraded Lines</text>
+              <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-6">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
 
-                <!-- NYC Skyline (Right) -->
-                <rect x="200" y="88" width="16" height="46" rx="2" fill="#4B5563" />
-                <rect x="219" y="56" width="20" height="78" rx="2" fill="#FFFFFF" />
-                <line x1="229" y1="42" x2="229" y2="56" stroke="#FFFFFF" stroke-width="2" />
-                <rect x="242" y="76" width="18" height="58" rx="2" fill="#9CA3AF" />
-                <text x="230" y="152" text-anchor="middle" fill="#FFFFFF" font-size="9" font-family="JetBrains Mono, monospace">NYC</text>
-              </svg>
+              <h3 class="display-tight text-2xl sm:text-[26px] font-bold text-white leading-snug mb-4">
+                Smaller, safer, 24/7 clean power.
+              </h3>
+              <ul class="space-y-2.5 text-sm text-[#A1A1AA] leading-relaxed mb-7">
+                <li><strong class="text-white font-semibold">Passive safety:</strong> Small Modular Reactors (SMRs) use gravity and natural cooling&mdash;no outside power needed to shut down safely.</li>
+                <li><strong class="text-white font-semibold">Proven record:</strong> U.S. Navy reactors have sailed 177M+ miles and 7,600+ reactor-years with zero radiological accidents (U.S. DOE, 2025).</li>
+                <li><strong class="text-white font-semibold">Why it matters:</strong> NYSERDA&rsquo;s 2026 Master Plan projects new nuclear saves New Yorkers $28&ndash;31B by 2040 and $47&ndash;54B by 2050.</li>
+              </ul>
             </div>
-            <span class="font-mono-tech text-[11px] font-semibold text-[#0071E3] mb-1.5">04 &middot; MODULAR NUCLEAR</span>
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F] mb-2">Smaller, Safer Reactors&mdash;Paired With New Power Lines.</h3>
-            <p class="text-sm text-[#515154] leading-relaxed mb-4">
-              Modern Small Modular Reactors (SMRs) use passive physics to stay cool without outside power. New York&rsquo;s 2026 Master Plan pairs new Upstate nuclear plants with upgraded transmission lines to power NYC.
-            </p>
-            <p class="font-mono-tech text-xs font-medium text-[#1D1D1F] bg-[#F5F5F7] px-3 py-1 rounded-full mb-6">
-              $47&ndash;54B Saved by 2050
-            </p>
-            <div class="mt-auto">
-              <button type="button" data-arg="4" class="open-arg-modal btn-pill px-6 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-semibold">
+
+            <div>
+              <button type="button" data-arg="4" class="open-arg-modal btn-pill inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-semibold">
                 Learn more
               </button>
             </div>
           </article>
 
-          <!-- CARD 5: 05 · NYC'S VOICE (PSA CALL) -->
-          <article class="lineup-card">
-            <div class="lineup-visual bg-[#F5F5F7] p-5 mb-5">
-              <svg viewBox="0 0 280 180" class="w-full h-full" aria-hidden="true">
-                <text x="14" y="24" fill="#0071E3" font-size="10" font-family="JetBrains Mono, monospace">USE YOUR VOICE</text>
-                <!-- 60% GDP Pill -->
-                <rect x="18" y="44" width="112" height="54" rx="14" fill="#FFFFFF" stroke="#E5E5EA" />
-                <text x="74" y="70" text-anchor="middle" fill="#1D1D1F" font-size="20" font-family="JetBrains Mono, monospace" font-weight="700">60%</text>
-                <text x="74" y="88" text-anchor="middle" fill="#515154" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">of NY State GDP</text>
-                <!-- 54.5% Tax Share Pill -->
-                <rect x="144" y="44" width="118" height="54" rx="14" fill="#FFFFFF" stroke="#E5E5EA" />
-                <text x="203" y="70" text-anchor="middle" fill="#0071E3" font-size="20" font-family="JetBrains Mono, monospace" font-weight="700">54.5%</text>
-                <text x="203" y="88" text-anchor="middle" fill="#515154" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">State Tax Share</text>
-                <!-- Radiating Signal Arrow -->
-                <rect x="18" y="114" width="244" height="44" rx="22" fill="#0071E3" />
-                <text x="128" y="141" text-anchor="middle" fill="#FFFFFF" font-size="12" font-family="Plus Jakarta Sans, sans-serif" font-weight="700">Speak Up for Clean Nuclear</text>
-                <path d="M226 136 L242 136 M236 130 L242 136 L236 142" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+          <!-- CARD 05 (Light Panel) -->
+          <article class="carousel-card bg-white border border-[#E5E5EA] shadow-sm p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span class="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#0071E3]">
+                  05 &middot; NYC&rsquo;S VOICE
+                </span>
+                <span class="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F] border border-[#E5E5EA]">
+                  60% of NY GDP &middot; 54.5% State Revenue
+                </span>
+              </div>
+
+              <div class="w-16 h-16 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] flex items-center justify-center mb-6">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0071E3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 11l18-5v12L3 14v-3z" />
+                  <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+                </svg>
+              </div>
+
+              <h3 class="display-tight text-2xl sm:text-[26px] font-bold text-[#1D1D1F] leading-snug mb-4">
+                NYC pays the bills. Speak up.
+              </h3>
+              <ul class="space-y-2.5 text-sm text-[#6E6E73] leading-relaxed mb-7">
+                <li><strong class="text-[#1D1D1F] font-semibold">Economic weight:</strong> NYC drives 60% of NY State&rsquo;s GDP and pays 54.5% ($68.8B) of state revenues (CUNY ISLG, 2025).</li>
+                <li><strong class="text-[#1D1D1F] font-semibold">Active window:</strong> NYSERDA released its November 2026 Advanced Nuclear Master Plan with public siting and input steps open now.</li>
+                <li><strong class="text-[#1D1D1F] font-semibold">Why it matters:</strong> Downstate gets only 4% clean power while funding most of the state&mdash;NYC residents must push for Upstate nuclear plus transmission south.</li>
+              </ul>
             </div>
-            <span class="font-mono-tech text-[11px] font-semibold text-[#C25E00] mb-1.5">05 &middot; NYC&rsquo;S VOICE (PSA CALL)</span>
-            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F] mb-2">NYC Funds the State&mdash;So New Yorkers Must Speak Up.</h3>
-            <p class="text-sm text-[#515154] leading-relaxed mb-4">
-              NYC generates 60% of New York&rsquo;s economy and pays over half its taxes&mdash;yet breathes fossil-fuel pollution from local plants. Albany listens to NYC voters, which means speaking up is how we get clean nuclear built.
-            </p>
-            <p class="font-mono-tech text-xs font-medium text-[#1D1D1F] bg-[#F5F5F7] px-3 py-1 rounded-full mb-6">
-              60% of NY GDP &middot; 54.5% Taxes
-            </p>
-            <div class="mt-auto">
-              <button type="button" data-arg="5" class="open-arg-modal btn-pill px-6 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-semibold">
+
+            <div>
+              <button type="button" data-arg="5" class="open-arg-modal btn-pill inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs sm:text-sm font-semibold">
                 Learn more
               </button>
             </div>
           </article>
 
-        </div>
-
-        <!-- Bottom-Right Circular Navigation Arrows -->
-        <div class="flex items-center justify-end gap-3 mt-4">
-          <button type="button" id="carousel-prev" aria-label="Scroll arguments left" class="btn-pill w-10 h-10 rounded-full bg-[#E5E7EB] hover:bg-[#D1D5DB] text-[#1D1D1F] flex items-center justify-center">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 18l-6-6 6-6"></path>
-            </svg>
-          </button>
-          <button type="button" id="carousel-next" aria-label="Scroll arguments right" class="btn-pill w-10 h-10 rounded-full bg-[#E5E7EB] hover:bg-[#D1D5DB] text-[#1D1D1F] flex items-center justify-center">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 18l6-6-6-6"></path>
-            </svg>
-          </button>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 3: MYTH VS. FACT & TAKE ACTION (2-COLUMN LAYOUT)
+         4. MYTH VS. FACT ACCORDION & 5. OBSIDIAN TAKE ACTION CARD
          ====================================================================== -->
     <section id="myths" class="bg-white py-20 sm:py-28 border-t border-[#E5E5EA]">
       <div class="container-edge grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-        <!-- Left Column: Myth vs. Fact Accordion (4 Strictly Verified Items) -->
+        <!-- Left Column: Myth vs. Fact Accordion (5 Strictly Verified Items) -->
         <div class="lg:col-span-7">
           <p class="font-mono-tech text-xs uppercase tracking-[0.12em] text-[#0071E3] mb-2">
             STRAIGHT ANSWERS
@@ -687,94 +959,130 @@
           </h2>
 
           <div class="divide-y divide-[#E5E5EA] border-y border-[#E5E5EA]">
-            <!-- Item 1 -->
+            <!-- Item 1: Siting -->
             <div class="py-5">
               <button type="button" class="accordion-btn w-full flex items-center justify-between gap-4 text-left" aria-expanded="false" aria-controls="myth-panel-1">
-                <span class="text-base sm:text-lg font-semibold text-[#1D1D1F]">
-                  Is that dark smoke pouring out of nuclear cooling towers?
+                <span class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <span class="inline-block w-fit font-mono-tech text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FFF7ED] text-[#C25E00] border border-[#FFEDD5]">MYTH</span>
+                  <span class="text-base sm:text-lg font-semibold text-[#1D1D1F]">We&rsquo;d have to build a nuclear plant inside Manhattan or Queens.</span>
                 </span>
-                <svg class="accordion-chevron shrink-0 text-[#515154]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg class="accordion-chevron shrink-0 text-[#6E6E73]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M6 9l6 6 6-6"></path>
                 </svg>
               </button>
-              <div id="myth-panel-1" class="hidden pt-3 text-sm sm:text-base text-[#515154] leading-relaxed">
-                <strong class="text-[#1D1D1F]">No.</strong> Those white clouds are 100% pure water vapor from the cooling system&mdash;nuclear fission splits uranium atoms to heat water without burning fossil fuels, producing zero carbon dioxide or smog during operation.
+              <div id="myth-panel-1" class="hidden pt-3.5 text-sm sm:text-base text-[#6E6E73] leading-relaxed">
+                <span class="inline-block font-mono-tech text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFF6FF] text-[#0071E3] border border-[#DBEAFE] mr-1.5 align-middle">FACT</span>
+                New York&rsquo;s plan sites advanced nuclear Upstate (including NYPA&rsquo;s 1+ GW Upstate initiative) where existing nuclear infrastructure, cooling water, and skilled workforce already operate&mdash;paired with high-voltage transmission lines to deliver firm zero-emission power directly to Downstate / NYC (NYSERDA, 2026).
               </div>
             </div>
 
-            <!-- Item 2 -->
+            <!-- Item 2: Nuclear Waste -->
             <div class="py-5">
               <button type="button" class="accordion-btn w-full flex items-center justify-between gap-4 text-left" aria-expanded="false" aria-controls="myth-panel-2">
-                <span class="text-base sm:text-lg font-semibold text-[#1D1D1F]">
-                  Would a new nuclear plant be built inside NYC?
+                <span class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <span class="inline-block w-fit font-mono-tech text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FFF7ED] text-[#C25E00] border border-[#FFEDD5]">MYTH</span>
+                  <span class="text-base sm:text-lg font-semibold text-[#1D1D1F]">Nuclear waste is leaking green sludge with nowhere to go.</span>
                 </span>
-                <svg class="accordion-chevron shrink-0 text-[#515154]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg class="accordion-chevron shrink-0 text-[#6E6E73]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M6 9l6 6 6-6"></path>
                 </svg>
               </button>
-              <div id="myth-panel-2" class="hidden pt-3 text-sm sm:text-base text-[#515154] leading-relaxed">
-                <strong class="text-[#1D1D1F]">No.</strong> New York&rsquo;s <em>Advanced Nuclear Master Plan</em> targets Upstate NY&mdash;where 8 communities have expressed interest near existing grid corridors&mdash;paired with upgraded high-voltage transmission lines to deliver clean power downstate to NYC (NYSERDA, 2026).
+              <div id="myth-panel-2" class="hidden pt-3.5 text-sm sm:text-base text-[#6E6E73] leading-relaxed">
+                <span class="inline-block font-mono-tech text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFF6FF] text-[#0071E3] border border-[#DBEAFE] mr-1.5 align-middle">FACT</span>
+                Commercial spent fuel consists of solid ceramic uranium oxide pellets encased in metal rods&mdash;never liquid. All U.S. commercial spent fuel generated since the 1950s (~90,000 metric tons) would fit on a single football field less than 10 yards deep (U.S. DOE, 2022). After cooling in pools, it is stored in steel-and-concrete dry casks engineered against earthquakes, floods, and impacts; the U.S. NRC (2024) confirms no known radiation releases have affected the public since casks were first loaded in 1986. Plus, over 90% of its potential energy remains and can be recycled or used in advanced reactors (U.S. DOE, 2022).
               </div>
             </div>
 
-            <!-- Item 3 -->
+            <!-- Item 3: Safety -->
             <div class="py-5">
               <button type="button" class="accordion-btn w-full flex items-center justify-between gap-4 text-left" aria-expanded="false" aria-controls="myth-panel-3">
-                <span class="text-base sm:text-lg font-semibold text-[#1D1D1F]">
-                  Can&rsquo;t wind and solar alone replace NYC&rsquo;s fossil-fuel plants?
+                <span class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <span class="inline-block w-fit font-mono-tech text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FFF7ED] text-[#C25E00] border border-[#FFEDD5]">MYTH</span>
+                  <span class="text-base sm:text-lg font-semibold text-[#1D1D1F]">Nuclear plants aren&rsquo;t safe enough for New York.</span>
                 </span>
-                <svg class="accordion-chevron shrink-0 text-[#515154]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg class="accordion-chevron shrink-0 text-[#6E6E73]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M6 9l6 6 6-6"></path>
                 </svg>
               </button>
-              <div id="myth-panel-3" class="hidden pt-3 text-sm sm:text-base text-[#515154] leading-relaxed">
-                Wind and solar are vital, but their output depends on weather. NYISO reports that keeping the grid reliable as NYC adds electric heat pumps and AI data centers requires 24/7 zero-emission power like nuclear to back up renewables (NYISO, 2026a; NYISO, 2026b).
+              <div id="myth-panel-3" class="hidden pt-3.5 text-sm sm:text-base text-[#6E6E73] leading-relaxed">
+                <span class="inline-block font-mono-tech text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFF6FF] text-[#0071E3] border border-[#DBEAFE] mr-1.5 align-middle">FACT</span>
+                Modern Gen III+ and IV Small Modular Reactors use passive safety systems&mdash;gravity, natural convection, and conduction&mdash;that safely cool the core without external electricity or human action (U.S. DOE, 2026). Proven U.S. nuclear engineering includes the U.S. Naval Nuclear Propulsion Program&rsquo;s 177+ million miles safely steamed and 7,600+ reactor-years of accident-free operation (U.S. DOE &amp; U.S. Department of the Navy, 2025).
               </div>
             </div>
 
-            <!-- Item 4 -->
+            <!-- Item 4: Cost -->
             <div class="py-5">
               <button type="button" class="accordion-btn w-full flex items-center justify-between gap-4 text-left" aria-expanded="false" aria-controls="myth-panel-4">
-                <span class="text-base sm:text-lg font-semibold text-[#1D1D1F]">
-                  Isn&rsquo;t nuclear power too expensive for New York ratepayers?
+                <span class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <span class="inline-block w-fit font-mono-tech text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FFF7ED] text-[#C25E00] border border-[#FFEDD5]">MYTH</span>
+                  <span class="text-base sm:text-lg font-semibold text-[#1D1D1F]">Nuclear power is too expensive for New York ratepayers.</span>
                 </span>
-                <svg class="accordion-chevron shrink-0 text-[#515154]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg class="accordion-chevron shrink-0 text-[#6E6E73]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M6 9l6 6 6-6"></path>
                 </svg>
               </button>
-              <div id="myth-panel-4" class="hidden pt-3 text-sm sm:text-base text-[#515154] leading-relaxed">
-                State Energy Plan modeling in NYSERDA&rsquo;s 2026 Master Plan projects that including new nuclear power reduces New York&rsquo;s net clean-energy system costs by $28&ndash;31 billion by 2040 and $47&ndash;54 billion by 2050 compared to pathways without new nuclear (NYSERDA, 2026).
+              <div id="myth-panel-4" class="hidden pt-3.5 text-sm sm:text-base text-[#6E6E73] leading-relaxed">
+                <span class="inline-block font-mono-tech text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFF6FF] text-[#0071E3] border border-[#DBEAFE] mr-1.5 align-middle">FACT</span>
+                According to NYSERDA&rsquo;s November 2026 Master Plan (citing the 2025 State Energy Plan), including new nuclear lowers New York&rsquo;s net electricity system costs by $28&ndash;31 billion by 2040 and $47&ndash;54 billion by 2050 compared to decarbonization pathways without new nuclear, by avoiding massive overbuilding of intermittent generation and storage (NYSERDA, 2026).
+              </div>
+            </div>
+
+            <!-- Item 5: Public Health & Climate -->
+            <div class="py-5">
+              <button type="button" class="accordion-btn w-full flex items-center justify-between gap-4 text-left" aria-expanded="false" aria-controls="myth-panel-5">
+                <span class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <span class="inline-block w-fit font-mono-tech text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FFF7ED] text-[#C25E00] border border-[#FFEDD5]">MYTH</span>
+                  <span class="text-base sm:text-lg font-semibold text-[#1D1D1F]">Closing nuclear plants is automatically better for public health.</span>
+                </span>
+                <svg class="accordion-chevron shrink-0 text-[#6E6E73]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+              <div id="myth-panel-5" class="hidden pt-3.5 text-sm sm:text-base text-[#6E6E73] leading-relaxed">
+                <span class="inline-block font-mono-tech text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFF6FF] text-[#0071E3] border border-[#DBEAFE] mr-1.5 align-middle">FACT</span>
+                In NYC, retiring Indian Point shifted power back to gas, and during the June 2025 heatwave old peaker turbines made just 2.5% of NYC&rsquo;s power while causing 28% of its NOx smog (NYISO, 2026). Nationally, MIT research linked retiring nuclear plants to ~5,230 extra premature air-pollution deaths per year, hitting Black and African American communities hardest (Freese et al., 2023).
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Obsidian (#0A0C10) Take Action Card -->
-        <div id="action" class="lg:col-span-5 rounded-[24px] bg-[#0A0C10] text-white p-8 sm:p-10 shadow-xl">
-          <p class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#E07A22] mb-3">
-            PUBLIC SERVICE ANNOUNCEMENT &middot; TAKE ACTION
-          </p>
-          <h2 class="display-tight text-2xl sm:text-3xl font-bold text-white leading-tight mb-4">
-            Use NYC&rsquo;s Voice.
-          </h2>
-          <p class="text-sm sm:text-base text-[#A0A7B4] leading-relaxed mb-7">
-            New York City generates 60% of the state&rsquo;s GDP and pays over half its taxes. Speak up today to back New York&rsquo;s Advanced Nuclear Master Plan and the high-voltage transmission upgrades needed to retire polluting city fossil-fuel plants.
-          </p>
+        <!-- Right Column: Obsidian (#111215) "Use NYC's Voice." Take Action Card -->
+        <div id="action" class="lg:col-span-5 rounded-[24px] bg-[#111215] text-white p-8 sm:p-10 shadow-xl border border-white/10 relative overflow-hidden">
+          <!-- Subtle Blue Glow Accent -->
+          <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#0071E3]/25 blur-3xl" aria-hidden="true"></div>
 
-          <div class="flex flex-col gap-3">
-            <a href="https://www.nyserda.ny.gov/All-Programs/Advanced-Nuclear-Energy" target="_blank" rel="noopener noreferrer" class="btn-pill w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-semibold text-center">
-              <span>Explore NYSERDA Advanced Nuclear</span>
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-
-            <a href="https://www.nyserda.ny.gov/All-Programs/Advanced-Nuclear-Energy/Advanced-Nuclear-Announcements-and-Events" target="_blank" rel="noopener noreferrer" class="btn-pill w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-sm font-semibold text-center border border-white/15">
-              <span>Jan 13, 2027 Public Overview Webinar</span>
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-
-            <p class="text-xs text-[#A0A7B4] text-center pt-2">
-              Send public comments directly to <a href="mailto:advancednuclear@nyserda.ny.gov" class="text-white font-mono-tech underline hover:text-[#E07A22] transition-colors">advancednuclear@nyserda.ny.gov</a>
+          <div class="relative z-10">
+            <p class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#38BDF8] mb-3">
+              PUBLIC SERVICE ANNOUNCEMENT &middot; TAKE ACTION
             </p>
+            <h2 class="display-tight text-2xl sm:text-3xl font-bold text-white leading-tight mb-4">
+              Use NYC&rsquo;s Voice.
+            </h2>
+            <p class="text-sm sm:text-base text-[#A1A1AA] leading-relaxed mb-7">
+              New York City generates 60% of the state&rsquo;s GDP and 54.5% of state revenues. Turn Downstate&rsquo;s economic leverage into clean air by backing Upstate advanced nuclear power and high-voltage transmission upgrades.
+            </p>
+
+            <div class="flex flex-col gap-3">
+              <a href="https://www.nyserda.ny.gov/All-Programs/Advanced-Nuclear-Energy/Advanced-Nuclear-Publications" target="_blank" rel="noopener noreferrer" class="btn-pill w-full inline-flex items-center justify-between gap-2 px-5 py-3.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-semibold">
+                <span>Read &amp; Comment on NYSERDA&rsquo;s Master Plan</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+
+              <a href="https://www.nysenate.gov/find-my-senator" target="_blank" rel="noopener noreferrer" class="btn-pill w-full inline-flex items-center justify-between gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-sm font-semibold border border-white/15">
+                <span>Contact Your NY State Senator</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+
+              <a href="https://nyassembly.gov/mem/search/" target="_blank" rel="noopener noreferrer" class="btn-pill w-full inline-flex items-center justify-between gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-sm font-semibold border border-white/15">
+                <span>Contact Your NY Assemblymember</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+
+              <a href="https://council.nyc.gov/districts/" target="_blank" rel="noopener noreferrer" class="btn-pill w-full inline-flex items-center justify-between gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-sm font-semibold border border-white/15">
+                <span>Reach Your NYC Council Member</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -782,7 +1090,7 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 4: VERIFIED APA 7TH EDITION REFERENCES (11 SOURCES)
+         6. VERIFIED APA 7TH EDITION REFERENCES
          ====================================================================== -->
     <section id="references" class="bg-[#F5F5F7] py-20 sm:py-24 border-t border-[#E5E5EA]">
       <div class="container-edge">
@@ -790,60 +1098,70 @@
           <h2 class="display-tight text-3xl sm:text-4xl font-bold text-[#1D1D1F] mb-2">
             References
           </h2>
-          <p class="text-sm text-[#515154]">
-            All data and claims are drawn from government agencies, grid operators, university research, and peer-reviewed science (APA 7th Edition).
+          <p class="text-sm text-[#6E6E73]">
+            All data and claims are strictly verified against government agencies, grid operators, university research, and peer-reviewed science (APA 7th Edition).
           </p>
         </div>
 
         <ol class="space-y-4 text-sm text-[#1D1D1F]/90 leading-relaxed">
-          <li id="ref-1" class="apa-ref">
-            CUNY Institute for State &amp; Local Governance &amp; Center for New York City Affairs at The New School. (2025, December 16). <em>New York City taxpayers continue to contribute more to state</em>. <a href="https://islg.cuny.edu/blog/fiscal-flow-nyc-albany-press-release" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://islg.cuny.edu/blog/fiscal-flow-nyc-albany-press-release</a>
+          <li id="ref-cuny" class="apa-ref">
+            CUNY Institute for State &amp; Local Governance (ISLG), &amp; Center for New York City Affairs at The New School. (2025, December 16). <em>New York City taxpayers continue to contribute more to state revenues than they receive back in services, CUNY and New School study finds</em>. <a href="https://islg.cuny.edu/blog/fiscal-flow-nyc-albany-press-release" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://islg.cuny.edu/blog/fiscal-flow-nyc-albany-press-release</a>
           </li>
-          <li id="ref-2" class="apa-ref">
-            Freese, L. M., Chossi&egrave;re, G. P., Eastham, S. D., Jenn, A., &amp; Selin, N. E. (2023). Nuclear power generation phase-outs redistribute US air quality and climate-related mortality risk. <em>Nature Energy</em>, <em>8</em>(5), 492&ndash;503. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11446505/" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://pmc.ncbi.nlm.nih.gov/articles/PMC11446505/</a>
+          <li id="ref-freese" class="apa-ref">
+            Freese, L. M., Chossi&egrave;re, G. P., Eastham, S. D., Jenn, A., &amp; Selin, N. E. (2023). Nuclear power generation phase-outs redistribute US air quality and climate-related mortality risk. <em>Nature Energy</em>, <em>8</em>(5), 492&ndash;503. <a href="https://doi.org/10.1038/s41560-023-01241-8" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://doi.org/10.1038/s41560-023-01241-8</a>
           </li>
-          <li id="ref-dob" class="apa-ref">
-            New York City Department of Buildings. (2026). <em>Local Law 154: Building electrification</em>. City of New York. <a href="https://www.nyc.gov/site/buildings/codes/ll154-building-electrification.page" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.nyc.gov/site/buildings/codes/ll154-building-electrification.page</a>
+          <li id="ref-dob-154" class="apa-ref">
+            New York City Department of Buildings. (2024). <em>Local Law 154: Building electrification</em>. City of New York. <a href="https://www.nyc.gov/site/buildings/codes/ll154-building-electrification.page" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.nyc.gov/site/buildings/codes/ll154-building-electrification.page</a>
+          </li>
+          <li id="ref-dob-97" class="apa-ref">
+            New York City Department of Buildings. (2026). <em>Local Law 97: Greenhouse gas emissions reduction</em>. City of New York. <a href="https://www.nyc.gov/site/buildings/codes/ll97-greenhouse-gas-emissions-reductions.page" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.nyc.gov/site/buildings/codes/ll97-greenhouse-gas-emissions-reductions.page</a>
           </li>
           <li id="ref-dcp" class="apa-ref">
-            New York City Department of City Planning. (2026, March). <em>New York City&rsquo;s population estimates and trends 2026</em>. City of New York. <a href="https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/population/population-estimates/new-york-city-population-estimates-and-trends-march-2026.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/population/population-estimates/new-york-city-population-estimates-and-trends-march-2026.pdf</a>
+            New York City Department of City Planning. (2026, March). <em>New York City&rsquo;s population estimates and trends</em>. City of New York. <a href="https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/population/population-estimates/new-york-city-population-estimates-and-trends-march-2026.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/population/population-estimates/new-york-city-population-estimates-and-trends-march-2026.pdf</a>
           </li>
-          <li id="ref-3" class="apa-ref">
-            New York Independent System Operator (NYISO). (2026a, June). <em>2026 Power trends</em>. <a href="https://www.nyiso.com/documents/d/guest/2026-power-trends" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.nyiso.com/documents/d/guest/2026-power-trends</a>
+          <li id="ref-nyiso-pt" class="apa-ref">
+            New York Independent System Operator (NYISO). (2026, June). <em>Power Trends 2026: State of the grid &amp; markets report</em>. <a href="https://www.nyiso.com/power-trends" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.nyiso.com/power-trends</a>
           </li>
-          <li id="ref-4" class="apa-ref">
-            New York Independent System Operator (NYISO). (2026b, November). <em>2026 Reliability needs assessment (RNA)</em>. <a href="https://www.nyiso.com/reliability" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.nyiso.com/reliability</a>
+          <li id="ref-nyiso-rna" class="apa-ref">
+            New York Independent System Operator (NYISO). (2026, November 18). <em>2026 Reliability Needs Assessment (RNA)</em>. <a href="https://www.nyiso.com/documents/d/guest/2026-rna-fact-sheet-final" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.nyiso.com/documents/d/guest/2026-rna-fact-sheet-final</a>
           </li>
-          <li id="ref-5" class="apa-ref">
-            New York Power Authority (NYPA). (2026, November 12). <em>NYPA announces qualified developer-integrators for Upstate advanced nuclear project</em>. <a href="https://www.nypa.gov/news/press-releases" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.nypa.gov/news/press-releases</a>
+          <li id="ref-nyserda" class="apa-ref">
+            New York State Energy Research and Development Authority (NYSERDA). (2026, November 16). <em>Master Plan for Responsible Advanced Nuclear Development in New York</em>. <a href="https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/Programs/Advanced-Nuclear/Publications/Advanced-Nuclear-Master-Plan.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/Programs/Advanced-Nuclear/Publications/Advanced-Nuclear-Master-Plan.pdf</a>
           </li>
-          <li id="ref-6" class="apa-ref">
-            New York State Energy Research and Development Authority (NYSERDA). (2026, November). <em>For responsible advanced nuclear development in New York: Advanced nuclear master plan</em>. State of New York. <a href="https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/Programs/Advanced-Nuclear/Publications/Advanced-Nuclear-Master-Plan.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/Programs/Advanced-Nuclear/Publications/Advanced-Nuclear-Master-Plan.pdf</a>
+          <li id="ref-potomac" class="apa-ref">
+            Potomac Economics. (2026, May 19). <em>2025 State of the Market Report for the New York ISO markets</em>. <a href="https://www.potomaceconomics.com/wp-content/uploads/2026/05/NYISO-2025-SOM-Report__5-19-2026-final.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.potomaceconomics.com/wp-content/uploads/2026/05/NYISO-2025-SOM-Report__5-19-2026-final.pdf</a>
           </li>
-          <li id="ref-7" class="apa-ref">
-            Office of the New York City Comptroller. (2026, July 22). <em>Meeting New York City&rsquo;s energy demand challenge: How local distributed energy can strengthen energy security, lower costs, and improve resilience</em>. City of New York. <a href="https://comptroller.nyc.gov/reports/meeting-new-york-citys-energy-demand-challenge/" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://comptroller.nyc.gov/reports/meeting-new-york-citys-energy-demand-challenge/</a>
+          <li id="ref-doe-waste" class="apa-ref">
+            U.S. Department of Energy, Office of Nuclear Energy. (2022, October 3). <em>5 fast facts about spent nuclear fuel</em>. <a href="https://www.energy.gov/ne/articles/5-fast-facts-about-spent-nuclear-fuel" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.energy.gov/ne/articles/5-fast-facts-about-spent-nuclear-fuel</a>
           </li>
-          <li id="ref-8" class="apa-ref">
-            Office of the New York State Comptroller. (2026). <em>Shock to the system: Increasing utility costs in New York</em>. <a href="https://www.osc.ny.gov/files/reports/pdf/increasing-utility-costs.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.osc.ny.gov/files/reports/pdf/increasing-utility-costs.pdf</a>
+          <li id="ref-doe-smr" class="apa-ref">
+            U.S. Department of Energy, Office of Nuclear Energy. (2026). <em>Advanced small modular reactors (SMRs)</em>. <a href="https://www.energy.gov/ne/advanced-small-modular-reactors-smrs" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.energy.gov/ne/advanced-small-modular-reactors-smrs</a>
           </li>
-          <li id="ref-9" class="apa-ref">
-            U.S. Department of Energy, Office of Nuclear Energy. (2025, May 30). <em>NRC approves NuScale Power&rsquo;s uprated small modular reactor design</em>. <a href="https://www.energy.gov/ne/articles/nrc-approves-nuscale-powers-uprated-small-modular-reactor-design" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.energy.gov/ne/articles/nrc-approves-nuscale-powers-uprated-small-modular-reactor-design</a>
+          <li id="ref-doe-navy" class="apa-ref">
+            U.S. Department of Energy, &amp; U.S. Department of the Navy. (2025, June). <em>The U.S. Naval Nuclear Propulsion Program (Gray Book 2025)</em>. <a href="https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf</a>
           </li>
-          <li id="ref-10" class="apa-ref">
-            U.S. Department of Energy &amp; National Nuclear Security Administration. (2025, June). <em>The U.S. Naval Nuclear Propulsion Program: More than 75 years of powering maritime dominance</em>. <a href="https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.energy.gov/sites/default/files/2025-06/Gray%20Book_2025.pdf</a>
-          </li>
-          <li id="ref-11" class="apa-ref">
-            U.S. Energy Information Administration (EIA). (2021, April 30). <em>New York&rsquo;s Indian Point nuclear power plant closes after 59 years of operation</em>. <a href="https://www.eia.gov/todayinenergy/detail.php?id=47776" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.eia.gov/todayinenergy/detail.php?id=47776</a>
+          <li id="ref-nrc-waste" class="apa-ref">
+            U.S. Nuclear Regulatory Commission (NRC). (2024, October). <em>Backgrounder on storage of spent nuclear fuel</em>. <a href="https://www.nrc.gov/regulations-legislation/fact-sheets-brochures/backgrounder-on-storage-of-spent-nuclear-fuel" target="_blank" rel="noopener noreferrer" class="text-[#0071E3] hover:underline break-all">https://www.nrc.gov/regulations-legislation/fact-sheets-brochures/backgrounder-on-storage-of-spent-nuclear-fuel</a>
           </li>
         </ol>
       </div>
     </section>
   </main>
 
-  <!-- Minimalist Footer -->
-  <footer class="bg-white border-t border-[#E5E7EB] py-8">
+  <!-- Minimalist Footer with Matching White-on-Blue Nuclear Trefoil Emblem -->
+  <footer class="bg-white border-t border-[#E5E5EA] py-8">
     <div class="container-edge flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E6E73]">
-      <p>Nuclear Renaissance &middot; ENSCI 100 Public Service Announcement &middot; New York City</p>
+      <div class="flex items-center gap-2.5">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="31" fill="#0071E3" />
+          <path d="M32 32 L19.5 10.4 A25 25 0 0 1 44.5 10.4 Z" fill="#FFFFFF" />
+          <path d="M32 32 L19.5 10.4 A25 25 0 0 1 44.5 10.4 Z" fill="#FFFFFF" transform="rotate(120 32 32)" />
+          <path d="M32 32 L19.5 10.4 A25 25 0 0 1 44.5 10.4 Z" fill="#FFFFFF" transform="rotate(240 32 32)" />
+          <circle cx="32" cy="32" r="9.2" fill="#0071E3" />
+          <circle cx="32" cy="32" r="5.2" fill="#FFFFFF" />
+        </svg>
+        <p>Nuclear Renaissance NY &middot; ENSCI 100 Public Service Announcement</p>
+      </div>
       <div class="flex items-center gap-5">
         <a href="#hero" class="hover:text-[#1D1D1F] transition-colors">Back to top &uarr;</a>
         <a href="#case" class="hover:text-[#1D1D1F] transition-colors">The Case</a>
@@ -853,11 +1171,11 @@
   </footer>
 
   <!-- ========================================================================
-       ACCESSIBLE ARGUMENT DETAIL MODAL
+       INTERACTIVE DETAIL MODAL (#arg-modal)
        ======================================================================== -->
-  <div id="arg-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="arg-modal-title" aria-hidden="true">
+  <div id="arg-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="arg-modal-title" aria-hidden="true">
     <div class="modal-panel bg-white rounded-[24px] max-w-xl w-full p-7 sm:p-9 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-      <button type="button" id="close-arg-modal" aria-label="Close argument details" class="absolute top-6 right-6 w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-[#E5E7EB] text-[#1D1D1F] flex items-center justify-center">
+      <button type="button" id="close-arg-modal" aria-label="Close argument details" class="absolute top-6 right-6 w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-[#E5E5EA] text-[#1D1D1F] flex items-center justify-center">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <path d="M18 6L6 18M6 6l12 12"></path>
         </svg>
@@ -869,10 +1187,10 @@
         <span id="arg-modal-metric" class="inline-block font-mono-tech text-xs font-semibold text-[#1D1D1F] bg-[#F5F5F7] border border-[#E5E5EA] px-3 py-1 rounded-full"></span>
       </div>
 
-      <!-- Animated Horizontal Comparison Bar Chart (Shown for Modal 1) -->
+      <!-- Animated Horizontal Bar Chart (Shown for Card 01 Modal) -->
       <div id="arg-modal-chart" class="hidden rounded-2xl border border-[#E5E5EA] p-4 mb-5 bg-white">
-        <p class="font-mono-tech text-[11px] uppercase tracking-wider text-[#515154] mb-3">
-          Zero-Emission Electricity Share (NYISO, 2026a)
+        <p class="font-mono-tech text-[11px] uppercase tracking-wider text-[#6E6E73] mb-3">
+          Zero-Emission Electricity Share (NYISO, 2026, pp. 48&ndash;49)
         </p>
         <div class="space-y-3.5">
           <div>
@@ -886,7 +1204,7 @@
           </div>
           <div>
             <div class="flex justify-between text-xs font-semibold text-[#1D1D1F] mb-1.5">
-              <span>Downstate NYC: 4% Zero-Emission</span>
+              <span>Downstate / NYC: 4% Zero-Emission</span>
               <span class="font-mono-tech text-[#C25E00]">4%</span>
             </div>
             <div class="h-3 w-full bg-[#F5F5F7] rounded-full overflow-hidden">
@@ -898,14 +1216,14 @@
 
       <ul id="arg-modal-bullets" class="space-y-3.5 text-sm sm:text-base text-[#1D1D1F]/90 leading-relaxed mb-6"></ul>
 
-      <!-- Direct Take Action Button (Shown for Modal 5) -->
+      <!-- Prominent Blue Take Action Button (Shown for Card 05 Modal) -->
       <div id="arg-modal-action-wrap" class="hidden mb-6">
         <button type="button" id="arg-modal-action-btn" class="btn-pill w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-semibold">
           <span>Go to Take Action &rarr;</span>
         </button>
       </div>
 
-      <div class="pt-4 border-t border-[#E5E5EA] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#515154]">
+      <div class="pt-4 border-t border-[#E5E5EA] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6E6E73]">
         <span><strong>Citations:</strong> <span id="arg-modal-cite"></span></span>
         <a href="#references" id="arg-modal-ref-link" class="text-[#0071E3] font-semibold hover:underline">Jump to references</a>
       </div>
@@ -913,11 +1231,11 @@
   </div>
 
   <!-- ========================================================================
-       COMPARE ALL 5 ARGUMENTS MODAL
+       COMPARISON MATRIX MODAL (#compare-modal)
        ======================================================================== -->
-  <div id="compare-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" aria-hidden="true">
-    <div class="modal-panel bg-white rounded-[24px] max-w-4xl w-full p-7 sm:p-9 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-      <button type="button" id="close-compare-modal" aria-label="Close comparison table" class="absolute top-6 right-6 w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-[#E5E7EB] text-[#1D1D1F] flex items-center justify-center">
+  <div id="compare-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" aria-hidden="true">
+    <div class="modal-panel bg-white rounded-[24px] max-w-5xl w-full p-7 sm:p-9 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="close-compare-modal" aria-label="Close comparison table" class="absolute top-6 right-6 w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-[#E5E5EA] text-[#1D1D1F] flex items-center justify-center">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <path d="M18 6L6 18M6 6l12 12"></path>
         </svg>
@@ -930,43 +1248,43 @@
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-sm">
           <thead>
-            <tr class="border-b border-[#E5E7EB] text-xs font-mono-tech text-[#6E6E73]">
-              <th class="py-3 pr-4">TOPIC</th>
-              <th class="py-3 pr-4">THE PROBLEM</th>
-              <th class="py-3 pr-4">VERIFIED FACT</th>
-              <th class="py-3">THE SOLUTION</th>
+            <tr class="border-b border-[#E5E5EA] text-xs font-mono-tech text-[#6E6E73]">
+              <th class="py-3 pr-4">STEP</th>
+              <th class="py-3 pr-4">CORE POINT</th>
+              <th class="py-3 pr-4">KEY VERIFIED STAT</th>
+              <th class="py-3">PRIMARY SOURCE</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#E5E5EA]">
             <tr>
-              <td class="py-3.5 pr-4 font-semibold text-[#1D1D1F]">1. The Clean Energy Gap</td>
-              <td class="py-3.5 pr-4 text-[#515154]">Crowded power lines trap clean power Upstate, leaving NYC on fossil fuels.</td>
-              <td class="py-3.5 pr-4 text-[#1D1D1F]">87% zero-emission Upstate vs. 4% Downstate; peakers caused 28% of June 2025 NO&#8339; (NYISO, 2026a).</td>
-              <td class="py-3.5 text-[#515154]">Bring firm zero-emission power downstate to retire city gas plants.</td>
+              <td class="py-3.5 pr-4 font-semibold text-[#1D1D1F]">01. Two Grids</td>
+              <td class="py-3.5 pr-4 text-[#6E6E73]">Upstate is 87% clean while NYC is 4%, forcing dirty backup peakers to run during heatwaves.</td>
+              <td class="py-3.5 pr-4 text-[#1D1D1F]">87% Upstate vs. 4% Downstate / NYC; June 2025 heatwave peakers: 2.5% power &rarr; 28% NOx emissions</td>
+              <td class="py-3.5 text-[#6E6E73]">NYISO (2026, Power Trends)</td>
             </tr>
             <tr>
-              <td class="py-3.5 pr-4 font-semibold text-[#1D1D1F]">2. Surging Demand</td>
-              <td class="py-3.5 pr-4 text-[#515154]">Urbanization, all-electric homes, and AI/cloud data centers are tightening supply.</td>
-              <td class="py-3.5 pr-4 text-[#1D1D1F]">+25&ndash;30% NYC demand by 2050; ~225 MW NY shortfall by 2033, ~1,850 MW by 2036 (NYISO, 2026b).</td>
-              <td class="py-3.5 text-[#515154]">Add 24/7 weather-independent nuclear to back up wind and solar.</td>
+              <td class="py-3.5 pr-4 font-semibold text-[#1D1D1F]">02. Surging Demand</td>
+              <td class="py-3.5 pr-4 text-[#6E6E73]">All-electric NYC buildings, data centers, and factories will sharply raise power demand.</td>
+              <td class="py-3.5 pr-4 text-[#1D1D1F]">~2,700 MW planned (~1,700 MW data centers + ~1,000 MW factories); 14,000+ MW queue</td>
+              <td class="py-3.5 text-[#6E6E73]">NYISO (2026, RNA); NYC DCP (2026); NYC DOB (2024, 2026)</td>
             </tr>
             <tr>
-              <td class="py-3.5 pr-4 font-semibold text-[#1D1D1F]">3. The Indian Point Lesson</td>
-              <td class="py-3.5 pr-4 text-[#515154]">Closing Indian Point in 2021 pushed NY power back to natural gas.</td>
-              <td class="py-3.5 pr-4 text-[#1D1D1F]">~25% of NYC power lost; residential rates climbed from &lt;20¢ to &gt;26¢/kWh (U.S. EIA, 2021; OSC, 2026).</td>
-              <td class="py-3.5 text-[#515154]">Build modern, passively safe Upstate nuclear before retiring fossil-fuel plants.</td>
+              <td class="py-3.5 pr-4 font-semibold text-[#1D1D1F]">03. The Indian Point Lesson</td>
+              <td class="py-3.5 pr-4 text-[#6E6E73]">Closing Indian Point pushed Downstate back onto natural gas and raised emissions.</td>
+              <td class="py-3.5 pr-4 text-[#1D1D1F]">~2,080 MW lost; &gt;90% Downstate fossil fuels; ~5,230 extra U.S. deaths/yr from closures</td>
+              <td class="py-3.5 text-[#6E6E73]">Potomac Economics (2026); Freese et al. (2023)</td>
             </tr>
             <tr>
-              <td class="py-3.5 pr-4 font-semibold text-[#1D1D1F]">4. Modular Nuclear</td>
-              <td class="py-3.5 pr-4 text-[#515154]">Outdated 1970s fears stall passively safe, cost-saving reactors.</td>
-              <td class="py-3.5 pr-4 text-[#1D1D1F]">NRC-approved 77 MWe SMR; NY&rsquo;s 5 GW plan saves $47&ndash;54B by 2050 (U.S. DOE, 2025; NYSERDA, 2026).</td>
-              <td class="py-3.5 text-[#515154]">Pair Upstate SMRs with upgraded high-voltage transmission into NYC.</td>
+              <td class="py-3.5 pr-4 font-semibold text-[#1D1D1F]">04. Modular Nuclear</td>
+              <td class="py-3.5 pr-4 text-[#6E6E73]">Modern SMRs shut down safely using gravity and physics, saving New York billions.</td>
+              <td class="py-3.5 pr-4 text-[#1D1D1F]">177M+ safe Navy miles; $28&ndash;31B (2040) &amp; $47&ndash;54B (2050) saved</td>
+              <td class="py-3.5 text-[#6E6E73]">NYSERDA (2026); U.S. DOE &amp; Navy (2025)</td>
             </tr>
             <tr>
-              <td class="py-3.5 pr-4 font-semibold text-[#1D1D1F]">5. NYC&rsquo;s Voice (PSA Call)</td>
-              <td class="py-3.5 pr-4 text-[#515154]">NYC funds the state yet breathes local gas-plant pollution.</td>
-              <td class="py-3.5 pr-4 text-[#1D1D1F]">NYC generates 60% of NY GDP and 54.5% ($68.8B) of state revenues (CUNY ISLG, 2025).</td>
-              <td class="py-3.5 text-[#515154]">Speak up and submit public comments to NYSERDA to back clean nuclear.</td>
+              <td class="py-3.5 pr-4 font-semibold text-[#1D1D1F]">05. Use NYC&rsquo;s Voice</td>
+              <td class="py-3.5 pr-4 text-[#6E6E73]">NYC funds most of the state and should back Upstate nuclear and new transmission lines.</td>
+              <td class="py-3.5 pr-4 text-[#1D1D1F]">60% of NY GDP &amp; 54.5% ($68.8B) of state revenues</td>
+              <td class="py-3.5 text-[#6E6E73]">CUNY ISLG &amp; The New School (2025)</td>
             </tr>
           </tbody>
         </table>
@@ -975,226 +1293,124 @@
   </div>
 
   <!-- ========================================================================
-       INTERACTIVE ENGINE: STEAM PLUMES, LINEUP CONTROLS, MODALS & ACCORDION
+       INTERACTIVE ENGINE: HORIZONTAL CAROUSEL, MODALS, ACCORDION & COPY SCRIPT
        ======================================================================== -->
   <script>
     (() => {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* ----------------------------------------------------------------------
-         1. HIGH-DPI COOLING TOWER WATER VAPOR PLUME CANVAS
+         1. HORIZONTAL CAROUSEL PREV / NEXT ARROW NAVIGATION
          ---------------------------------------------------------------------- */
-      const canvas = document.getElementById('steam-plume-canvas');
-      const ctx = canvas.getContext('2d');
-      const toggleBtn = document.getElementById('plume-toggle-btn');
-      const toggleIcon = document.getElementById('plume-toggle-icon');
-      const toggleText = document.getElementById('plume-toggle-text');
+      const track = document.getElementById('carousel-track');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
 
-      let isAnimating = !reducedMotion;
-      if (reducedMotion) {
-        toggleIcon.innerHTML = '&#9654;';
-        toggleText.textContent = 'Play Steam';
-        toggleBtn.setAttribute('aria-pressed', 'true');
-        toggleBtn.setAttribute('aria-label', 'Play cooling tower steam animation');
+      function getScrollStep() {
+        if (!track) return 404;
+        const firstCard = track.querySelector('.carousel-card');
+        if (!firstCard) return 404;
+        return firstCard.getBoundingClientRect().width + 24;
       }
 
-      // Two cooling tower emitters mapped to SVG viewBox (1200 x 675, xMidYMax slice)
-      const emitters = [
-        { vx: 535, vy: 232, spread: 58, baseR: 40, maxR: 138, speed: 32, drift: 16, count: 36 },
-        { vx: 824, vy: 342, spread: 38, baseR: 26, maxR: 92,  speed: 24, drift: 12, count: 24 }
-      ];
-
-      let particles = [];
-
-      function getSvgTransform(cw, ch) {
-        const scale = Math.max(cw / 1200, ch / 675);
-        const offsetX = (cw - 1200 * scale) / 2;
-        const offsetY = ch - 675 * scale;
-        return { scale, offsetX, offsetY };
+      function updateCarouselButtons() {
+        if (!track || !prevBtn || !nextBtn) return;
+        const maxScrollLeft = track.scrollWidth - track.clientWidth;
+        prevBtn.disabled = track.scrollLeft <= 4;
+        nextBtn.disabled = track.scrollLeft >= maxScrollLeft - 4;
       }
 
-      function createParticle(em, prewarm = false) {
-        const life = prewarm ? Math.random() : 0;
-        return {
-          em,
-          life,
-          maxLife: 4.8 + Math.random() * 2.8,
-          ox: (Math.random() - 0.5) * em.spread,
-          wobblePhase: Math.random() * Math.PI * 2,
-          wobbleAmp: 6 + Math.random() * 14,
-          speedMul: 0.84 + Math.random() * 0.34,
-          sizeMul: 0.86 + Math.random() * 0.32
-        };
-      }
-
-      function initParticles() {
-        particles = [];
-        emitters.forEach((em) => {
-          for (let i = 0; i < em.count; i++) {
-            particles.push(createParticle(em, true));
-          }
+      if (track && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+          track.scrollBy({
+            left: -getScrollStep(),
+            behavior: reducedMotion ? 'auto' : 'smooth'
+          });
         });
+
+        nextBtn.addEventListener('click', () => {
+          track.scrollBy({
+            left: getScrollStep(),
+            behavior: reducedMotion ? 'auto' : 'smooth'
+          });
+        });
+
+        track.addEventListener('scroll', updateCarouselButtons, { passive: true });
+        window.addEventListener('resize', updateCarouselButtons);
+        updateCarouselButtons();
       }
-
-      function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function drawPlumes(dt) {
-        const cw = canvas.clientWidth;
-        const ch = canvas.clientHeight;
-        if (!cw || !ch) return;
-
-        ctx.clearRect(0, 0, cw, ch);
-        const { scale, offsetX, offsetY } = getSvgTransform(cw, ch);
-
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          if (isAnimating) {
-            p.life += dt / p.maxLife;
-            if (p.life >= 1) {
-              particles[i] = createParticle(p.em, false);
-              continue;
-            }
-          }
-
-          const t = p.life;
-          const rise = t * p.em.speed * p.speedMul * 6.8;
-          const breeze = Math.pow(t, 1.35) * p.em.drift * 7.2;
-          const sway = Math.sin(t * 4.0 + p.wobblePhase) * p.wobbleAmp * t;
-
-          const vx = p.em.vx + p.ox * (1 - t * 0.25) + breeze + sway;
-          const vy = p.em.vy - rise;
-
-          const x = offsetX + vx * scale;
-          const y = offsetY + vy * scale;
-          const r = (p.em.baseR + (p.em.maxR - p.em.baseR) * Math.pow(t, 0.78)) * p.sizeMul * scale;
-
-          const alphaIn = Math.min(1, t / 0.14);
-          const alphaOut = Math.pow(1 - t, 1.45);
-          const alpha = alphaIn * alphaOut * 0.52;
-
-          if (alpha <= 0.005) continue;
-
-          const grad = ctx.createRadialGradient(x - r * 0.12, y - r * 0.14, r * 0.1, x, y, r);
-          grad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
-          grad.addColorStop(0.55, `rgba(248, 251, 255, ${alpha * 0.65})`);
-          grad.addColorStop(1, 'rgba(244, 248, 252, 0)');
-
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      initParticles();
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
-
-      toggleBtn.addEventListener('click', () => {
-        isAnimating = !isAnimating;
-        toggleIcon.innerHTML = isAnimating ? '&#10074;&#10074;' : '&#9654;';
-        toggleText.textContent = isAnimating ? 'Pause Steam' : 'Play Steam';
-        toggleBtn.setAttribute('aria-pressed', String(!isAnimating));
-        toggleBtn.setAttribute('aria-label', isAnimating ? 'Pause cooling tower steam animation' : 'Play cooling tower steam animation');
-      });
-
-      let lastTime = performance.now();
-      function loop(now) {
-        const dt = Math.min(0.05, (now - lastTime) / 1000);
-        lastTime = now;
-        drawPlumes(dt);
-        requestAnimationFrame(loop);
-      }
-      requestAnimationFrame(loop);
 
       /* ----------------------------------------------------------------------
-         2. APPLE-STYLE HORIZONTAL CAROUSEL CONTROLS
-         ---------------------------------------------------------------------- */
-      const track = document.getElementById('lineup-track');
-      document.getElementById('carousel-prev').addEventListener('click', () => {
-        track.scrollBy({ left: -384, behavior: reducedMotion ? 'auto' : 'smooth' });
-      });
-      document.getElementById('carousel-next').addEventListener('click', () => {
-        track.scrollBy({ left: 384, behavior: reducedMotion ? 'auto' : 'smooth' });
-      });
-
-      /* ----------------------------------------------------------------------
-         3. ARGUMENT DETAIL MODAL & COMPARE MODAL
+         2. ARGUMENT DETAIL MODAL & COMPARE MODAL
          ---------------------------------------------------------------------- */
       const argumentsData = {
         1: {
-          tag: '01 · THE CLEAN ENERGY GAP',
-          title: 'Upstate Runs Clean. NYC Runs on Fossil Fuels.',
-          metric: '87% vs. 4% Clean Power',
+          tag: '01 · TWO GRIDS',
+          title: 'Upstate is 87% clean. NYC is 4%.',
+          metric: '87% Upstate · 4% NYC · 2.5% Peakers → 28% NOx',
           bullets: [
-            { label: 'Two Different Grids:', text: 'Upstate generates 87% of its electricity from zero-emission sources (nuclear and hydropower), while Downstate (NYC & Long Island) gets only 4% zero-emission electricity locally (NYISO, 2026a).' },
-            { label: 'Dirty City Peaker Plants:', text: 'Because crowded power lines can’t bring enough Upstate power south, NYC burns fossil fuels inside the five boroughs. During the June 2025 heatwave, aging gas peaker turbines made just 2.5% of NYC’s power but caused 28% of its nitrogen oxide (NOx) smog (NYISO, 2026a).' },
-            { label: 'Environmental Justice Impact:', text: 'A peer-reviewed MIT study found that shutting down nuclear plants forces fossil fuels to fill the gap, causing an estimated 5,200 extra U.S. premature deaths per year from air pollution—hitting Black communities hardest (Freese et al., 2023).' }
+            { label: 'The gap:', text: 'Upstate NY runs 87% zero-emission from hydro and nuclear. Downstate and NYC run just 4% clean (NYISO, 2026, Power Trends, pp. 48–49).' },
+            { label: 'The bottleneck:', text: 'High-voltage transmission lines from Upstate to NYC are too full to deliver enough clean power south.' },
+            { label: 'Why it matters:', text: 'In the June 2025 heatwave, old NYC gas peaker turbines made just 2.5% of the city’s power—yet caused 28% of its smog-forming NOx emissions (NYISO, 2026).' }
           ],
-          cite: '(NYISO, 2026a; Freese et al., 2023)',
-          ref: '#ref-3',
+          cite: '(NYISO, 2026, Power Trends)',
+          ref: '#ref-nyiso-pt',
           showChart: true,
           showActionBtn: false
         },
         2: {
           tag: '02 · SURGING DEMAND',
-          title: 'Urban Housing, Electric Homes & Data Centers Are Squeezing the Grid.',
-          metric: '+25–30% NYC Demand',
+          title: 'NYC power demand is climbing fast.',
+          metric: '~2,700 MW Planned · 14,000+ MW Queue',
           bullets: [
-            { label: 'AI & Cloud Data Centers:', text: 'NYISO’s November 2026 Reliability Needs Assessment tracks about 2,700 MW of planned large loads—including AI and regular cloud data centers and digital infrastructure (out of 15,000 MW proposed)—all drawing from New York’s shared grid (NYISO, 2026b).' },
-            { label: 'Urbanization & All-Electric Homes:', text: 'Supporting 8.58 million NYC residents (within a 20M+ metro area) requires dense new housing. Under Local Law 154 and Local Law 97, new and existing homes are moving heating, hot water, stoves, and dryers onto electricity—driving a projected 25–30% jump in NYC power demand by 2050 (NYC Dept. of City Planning, 2026; NYC Dept. of Buildings, 2026; Office of the NYC Comptroller, 2026).' },
-            { label: 'First-Ever Power Shortfalls:', text: 'NYISO warns New York faces a statewide reliability deficit of ~225 MW by 2033, growing to ~1,850 MW by 2036—with NYC facing a ~1,850 MW local shortfall by 2036 unless firm 24/7 clean power is added (NYISO, 2026b).' }
+            { label: 'All-electric homes:', text: 'NYC has 8.58M residents (NYC DCP, 2026). Local Law 97 caps carbon on buildings over 25,000 sq ft, and Local Law 154 shifts new buildings off gas to electric heat and stoves (NYC DOB, 2024, 2026).' },
+            { label: 'Big new loads:', text: 'NYISO tracks ~2,700 MW of planned large loads (~1,700 MW data centers + ~1,000 MW manufacturing) and 14,000+ MW proposed in its queue (NYISO, 2026, RNA).' },
+            { label: 'Why it matters:', text: 'Adding electric heat and data centers on a 96%-fossil Downstate grid locks in more gas burning unless 24/7 clean power grows too.' }
           ],
-          cite: '(NYISO, 2026b; NYC Dept. of Buildings, 2026; NYC Dept. of City Planning, 2026; Office of the NYC Comptroller, 2026)',
-          ref: '#ref-4',
+          cite: '(NYISO, 2026, RNA; NYC DCP, 2026; NYC DOB, 2024, 2026)',
+          ref: '#ref-nyiso-rna',
           showChart: false,
           showActionBtn: false
         },
         3: {
-          tag: '03 · THE INDIAN POINT LESSON',
-          title: 'Why Indian Point Closed—and What Replaced It.',
-          metric: '~25% NYC Power Lost',
+          tag: '03 · INDIAN POINT',
+          title: 'Closing nuclear brought back gas.',
+          metric: '~2,080 MW Lost · >90% Fossil Fuels',
           bullets: [
-            { label: 'Why It Shut Down:', text: 'Indian Point (25 miles north of Manhattan) closed in 2020–2021 after a state agreement driven by environmental concerns over Hudson River cooling water, aging 1970s reactor safety worries, and rising operating costs against low wholesale power prices (U.S. EIA, 2021).' },
-            { label: 'Fossil Fuels & Higher Bills Followed:', text: 'Without firm clean energy ready to replace it, natural gas expanded to supply nearly half of New York’s electric grid by 2025, while residential rates climbed from under 20¢/kWh before 2021 to over 26¢/kWh (Office of the NY State Comptroller, 2026).' },
-            { label: 'Why Modern Reactors Are Next:', text: 'Restarting a dismantled 1970s plant isn’t practical—the lesson is to build modern, passively safe reactors Upstate before retiring fossil-fuel plants (NYSERDA, 2026).' }
+            { label: 'What happened:', text: 'Indian Point’s ~2,080 MW of clean baseload power retired in 2020–2021 over 1970s safety and siting worries.' },
+            { label: 'What replaced it:', text: 'Natural gas filled the hole, pushing Downstate generation past 90% fossil fuels (Potomac Economics, 2026).' },
+            { label: 'Why it matters:', text: 'An MIT Nature Energy study found retiring U.S. nuclear plants forces fossil plants to run more—linked to ~5,230 extra premature air-pollution deaths per year, with Black/African American communities facing the highest relative exposure (Freese et al., 2023).' }
           ],
-          cite: '(U.S. EIA, 2021; Office of the NY State Comptroller, 2026; NYSERDA, 2026)',
-          ref: '#ref-11',
+          cite: '(Potomac Economics, 2026; Freese et al., 2023)',
+          ref: '#ref-freese',
           showChart: false,
           showActionBtn: false
         },
         4: {
-          tag: '04 · MODULAR NUCLEAR',
-          title: 'Smaller, Safer Reactors—Paired With New Power Lines.',
-          metric: '$47–54B Saved by 2050',
+          tag: '04 · MODERN NUCLEAR',
+          title: 'Smaller, safer, 24/7 clean power.',
+          metric: '177M+ Safe Navy Miles · $47–54B Saved',
           bullets: [
-            { label: 'Passive Safety & Proven Record:', text: 'In May 2025, the NRC approved NuScale’s uprated 77 MWe Small Modular Reactor (SMR), which uses natural convection and gravity to cool itself without external power, extra water, or operator action—building on 75+ years and over 177 million safe miles in the U.S. Navy (U.S. DOE, 2025; U.S. DOE & NNSA, 2025).' },
-            { label: 'Real Progress in New York:', text: 'In November 2026, NYSERDA finalized its Advanced Nuclear Master Plan targeting 5 GW of new Upstate nuclear, NYPA qualified 10 developer-integrators for its first 1 GW project, and 8 Upstate communities expressed interest—paired with upgraded high-voltage transmission lines into NYC (NYSERDA, 2026; NYPA, 2026).' },
-            { label: 'Major Ratepayer Savings:', text: 'State Energy Plan modeling in the Master Plan projects that adding new nuclear cuts New York’s net clean-energy system costs by $28–31 billion by 2040 and $47–54 billion by 2050 compared to pathways without new nuclear (NYSERDA, 2026).' }
+            { label: 'Passive safety:', text: 'Small Modular Reactors (SMRs) use gravity and natural circulation—no outside power or human action needed to shut down safely (U.S. DOE, 2026).' },
+            { label: 'Proven record:', text: 'U.S. Navy reactors have sailed 177M+ miles and 7,600+ reactor-years with zero radiological accidents (U.S. DOE & Navy, 2025).' },
+            { label: 'Why it matters:', text: 'NYSERDA’s November 2026 Master Plan projects new nuclear saves New Yorkers $28–31B by 2040 and $47–54B by 2050 compared to pathways without new nuclear (NYSERDA, 2026).' }
           ],
-          cite: '(U.S. DOE, 2025; U.S. DOE & NNSA, 2025; NYPA, 2026; NYSERDA, 2026)',
-          ref: '#ref-6',
+          cite: '(U.S. DOE, 2026; U.S. DOE & Navy, 2025; NYSERDA, 2026)',
+          ref: '#ref-nyserda',
           showChart: false,
           showActionBtn: false
         },
         5: {
-          tag: '05 · NYC’S VOICE (PSA CALL)',
-          title: 'NYC Funds the State—So New Yorkers Must Speak Up.',
-          metric: '60% of NY GDP · 54.5% Taxes',
+          tag: '05 · NYC’S VOICE',
+          title: 'NYC pays the bills. Speak up.',
+          metric: '60% of NY GDP · 54.5% State Revenue',
           bullets: [
-            { label: 'NYC Powers the State’s Economy:', text: 'A December 2025 joint study by CUNY ISLG and The New School found that NYC generates 60% of New York State’s GDP (up from 54.3% in 2010) and contributes 54.5% ($68.8 billion) of state revenues while receiving 40.5% ($47.6 billion) of state operating spending (CUNY ISLG & Center for NYC Affairs, 2025).' },
-            { label: 'Public Voice Drives Albany Policy:', text: 'Just as downstate opposition helped shut down Indian Point in 2021, vocal support from NYC residents can push Albany to build clean Upstate nuclear and upgrade high-voltage transmission lines into the five boroughs.' },
-            { label: 'Take Action Today:', text: 'New York’s Advanced Nuclear Master Plan is open for public engagement—including NYSERDA’s January 13, 2027 public overview webinar and direct public comments at advancednuclear@nyserda.ny.gov (NYSERDA, 2026).' }
+            { label: 'Economic weight:', text: 'NYC drives 60% of NY State’s GDP and pays 54.5% ($68.8B) of state revenues (CUNY ISLG & The New School, 2025).' },
+            { label: 'Active window:', text: 'NYSERDA released its November 2026 Advanced Nuclear Master Plan with public siting and input steps open now (NYSERDA, 2026).' },
+            { label: 'Why it matters:', text: 'Downstate gets only 4% clean power while funding most of the state—NYC residents must push for Upstate nuclear plus transmission south.' }
           ],
-          cite: '(CUNY ISLG & Center for NYC Affairs, 2025; NYSERDA, 2026)',
-          ref: '#ref-1',
+          cite: '(CUNY ISLG & The New School, 2025; NYSERDA, 2026)',
+          ref: '#ref-cuny',
           showChart: false,
           showActionBtn: true
         }
@@ -1231,11 +1447,11 @@
         argModalCite.textContent = data.cite;
         argModalRefLink.setAttribute('href', data.ref);
 
-        // Render scannable bullet points
         argModalBullets.innerHTML = '';
         data.bullets.forEach((item) => {
           const li = document.createElement('li');
           li.className = 'flex gap-2.5';
+
           const dot = document.createElement('span');
           dot.className = 'mt-2 w-1.5 h-1.5 rounded-full bg-[#0071E3] shrink-0';
           dot.setAttribute('aria-hidden', 'true');
@@ -1252,7 +1468,6 @@
           argModalBullets.appendChild(li);
         });
 
-        // Toggle animated 87% vs 4% chart for Card 1
         if (data.showChart) {
           argModalChart.classList.remove('hidden');
           barUpstate.style.width = '0%';
@@ -1267,7 +1482,6 @@
           argModalChart.classList.add('hidden');
         }
 
-        // Toggle direct Take Action button for Card 5
         if (data.showActionBtn) {
           argModalActionWrap.classList.remove('hidden');
         } else {
@@ -1306,7 +1520,6 @@
         }
       }
 
-      // Bind all 5 "Learn more" buttons
       document.querySelectorAll('.open-arg-modal').forEach((btn) => {
         btn.addEventListener('click', () => {
           openArgModal(btn.getAttribute('data-arg'), btn);
@@ -1328,14 +1541,12 @@
         }
       });
 
-      // Bind Compare Modal
       openCompareBtn.addEventListener('click', () => openCompareModal(openCompareBtn));
       closeCompareBtn.addEventListener('click', closeCompareModal);
       compareModal.addEventListener('click', (e) => {
         if (e.target === compareModal) closeCompareModal();
       });
 
-      // Close active modal on Escape key
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (argModal.classList.contains('is-open')) closeArgModal();
@@ -1344,7 +1555,7 @@
       });
 
       /* ----------------------------------------------------------------------
-         4. MYTH VS. FACT ACCORDION
+         3. MYTH VS. FACT ACCORDION
          ---------------------------------------------------------------------- */
       document.querySelectorAll('.accordion-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
